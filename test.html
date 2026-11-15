@@ -1,810 +1,435 @@
-<!-- <div class="row container-fluid my_container"> 
-    <div class="col-12 col-md-6" id="menu_dtk">      
-    </div>
-    <div class="col-12 col-md-6 ">
-        <div class="col-12 col-md-6">
-            <p class="hero_text">
-                Design with direction—clear, purposeful, and always with the user in mind.
-            </p>
-        </div>
-       
-    </div>
-    <section class="chat ">
-        <div class="container-fluid row   py-2">
-            
-          
-            <h1 class="h1_title">Me</h1>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gretel Alvarez Tang — Front Page</title>
+<meta name="description" content="Portfolio of Gretel Alvarez Tang, web designer in Louisville, Kentucky.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Slab:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF0E2; --ink:#1E1E1E; --red:#B21D22; --tint:#E9DCC8; --ink-2:#3A3A3A;
+  --gutter:28px; --side:48px;
+  --mono:'Roboto Mono',ui-monospace,monospace;
+  --slab:'Roboto Slab',Georgia,serif;
+  --serif:'Source Serif 4',Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:12px 16px;z-index:10}
+.skip:focus{left:16px;top:16px}
 
-            <div class="col-12  col-md-12 py-2 ">
+.page{max-width:1440px;margin:0 auto;padding:0 var(--side) 48px}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}
+.kick{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.slab{font-family:var(--slab)}
+.red{color:var(--red)}
+.us{color:var(--red)} /* signature underscore */
+.tap{display:inline-flex;align-items:center;min-height:44px}
 
-                <h3 class=" ">Hi, I’m Gretel, a web and graphic designer with a strong technical background. I build thoughtful, well-structured websites using HTML, CSS, and JavaScript, blending design, usability, and problem-solving into every project.
-            
-            
-        </div>
-        
+/* 1. Dateline */
+.dateline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:12px 0;border-bottom:1px solid var(--ink)}
+
+/* 2. Masthead (~110px) */
+.masthead{text-align:center;padding:14px 0 10px;border-bottom:6px double var(--ink)}
+.masthead a{text-decoration:none;display:inline-block}
+.masthead h1{margin:0;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(34px,4.3vw,62px);line-height:.9;letter-spacing:.01em;text-transform:uppercase}
+.masthead p{margin:6px 0 0;font-family:var(--slab);font-size:17px;font-weight:500;line-height:1.3}
+
+/* 3. Nav */
+.sections{display:flex;flex-wrap:wrap;justify-content:center;gap:0 36px;border-bottom:1px solid var(--ink);font-family:var(--slab);font-size:15px;font-weight:500}
+.sections a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.sections a[aria-current="page"]{color:var(--red)}
+
+/* 4. Front page */
+.front{padding-top:24px;row-gap:32px}
+.col-l{grid-column:1 / span 3;border-right:1px solid var(--ink);padding-right:var(--gutter);display:flex;flex-direction:column;gap:28px}
+.col-c{grid-column:4 / span 6;display:flex;flex-direction:column;gap:14px;min-width:0}
+.col-r{grid-column:10 / span 3;border-left:1px solid var(--ink);padding-left:var(--gutter);display:flex;flex-direction:column;gap:28px}
+.num{margin:0 0 10px;font-family:var(--slab);font-size:28px;font-weight:800;line-height:1;color:var(--red)}
+
+.toc{list-style:none;margin:0;padding:0;font-size:15px;border-bottom:1px solid var(--ink)}
+.toc li{border-top:1px solid var(--ink)}
+.toc a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:4px 0;text-decoration:none}
+.bio{background:var(--ink);color:var(--paper);padding:20px}
+.bio .kick{color:#F2B8B0;margin-bottom:10px}
+.bio p.txt{margin:0;font-size:15px;line-height:1.55}
+.bio a{color:var(--paper);margin-top:8px}
+.bio a:focus-visible{outline-color:var(--paper)}
+
+.lead-h{margin:0;font-family:var(--slab);font-size:clamp(32px,3.2vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.015em}
+.lead-h a{text-decoration:none}
+.deck{margin:0;font-family:var(--slab);font-size:17px;line-height:1.4;font-weight:500;color:var(--ink-2)}
+.shot{position:relative;background:var(--tint);overflow:hidden}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.shot .ph{position:absolute;left:12px;bottom:12px}
+.lead-fig{margin:2px 0 0}
+.lead-fig .shot{aspect-ratio:16 / 9}
+.lead-fig figcaption{font-size:13px;font-style:italic;line-height:1.45;padding:8px 0 10px;border-bottom:1px solid var(--ink)}
+.cols2{column-count:2;column-gap:var(--gutter);column-rule:1px solid var(--ink);font-size:16px;line-height:1.6;text-align:justify;hyphens:auto}
+.cols2 p{margin:0 0 12px}
+.cols2 p:last-child{margin-bottom:0}
+.drop{float:left;font-family:var(--slab);font-size:64px;line-height:.8;font-weight:800;padding:6px 8px 0 0;color:var(--red)}
+.more-link{align-self:flex-start;font-family:var(--slab);font-weight:700;font-size:15px;color:var(--red)}
+
+.classified{border:3px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:10px}
+.classified h2{margin:0;font-family:var(--slab);font-size:28px;line-height:1.05;font-weight:800}
+.classified p.txt{margin:0;font-size:15px;line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;background:var(--red);color:#fff;text-decoration:none;font-family:var(--slab);font-weight:700;font-size:15px}
+.btn:hover{background:var(--ink);color:#fff}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-top:4px}
+.actions .tap{font-family:var(--slab);font-weight:700;font-size:15px}
+
+.services{margin:0;border-bottom:1px solid var(--ink)}
+.services div{border-top:1px solid var(--ink);padding:12px 0}
+.services dt{font-family:var(--slab);font-weight:700;font-size:17px;color:var(--red)}
+.services dd{margin:4px 0 0;font-size:14px;line-height:1.5}
+.quote{margin:0;display:flex;flex-direction:column;gap:12px}
+.quote p{margin:0;font-family:var(--slab);font-size:21px;line-height:1.3;font-weight:500;font-style:italic}
+
+/* 5. More work */
+.rule-red{border:0;border-top:4px solid var(--red);margin:40px 0 0}
+.more{padding-top:24px;row-gap:32px}
+.more > .kick{grid-column:1 / -1}
+.story{grid-column:span 4;display:flex;flex-direction:column;gap:10px;min-width:0}
+.story{position:relative}
+.story + .story::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--gutter) / -2);border-left:1px solid var(--ink)}
+.story h3{margin:0;font-family:var(--slab);font-size:24px;line-height:1.12;font-weight:800}
+.story h3 a{text-decoration:none}
+.story .shot{aspect-ratio:3 / 2}
+.story p.txt{margin:0;font-size:15px;line-height:1.55}
+
+/* 6. Process */
+.process{margin-top:48px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:24px 0;row-gap:20px}
+.process > .kick{grid-column:1 / span 2;padding-top:6px}
+.steps{grid-column:3 / span 10;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--gutter);row-gap:16px;list-style:none;margin:0;padding:0}
+.steps li{display:flex;flex-direction:column;gap:4px}
+.steps .n{font-family:var(--slab);font-weight:800;font-size:22px;color:var(--red)}
+.steps strong{font-family:var(--slab);font-size:16px}
+.steps span:last-child{font-size:14px;line-height:1.45}
+
+/* 7. Footer */
+.foot{margin-top:40px;border-top:6px double var(--ink);padding-top:8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 20px}
+.foot a{text-decoration:underline;text-underline-offset:3px}
+
+.error{grid-column:1 / -1;border:3px solid var(--red);padding:20px}
+
+/* Responsive */
+@media (max-width:900px){
+  :root{--side:16px}
+  .g12 > *{grid-column:1 / -1 !important}
+  .col-l,.col-r{border:0;padding:0}
+  .col-c{order:-1}
+  .more .story{grid-column:1 / -1}
+  .story + .story::before{display:none}
+  .cols2{column-count:1}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .process > .kick{padding-top:0}
+  .dateline{justify-content:center;text-align:center}
+}
+@media (prefers-reduced-motion:no-preference){a{transition:color .15s}}
+</style>
+<!-- PROJECT DATA: the single source for this page.
+     Google reads it as structured data (schema.org); the script below renders it.
+     Order = position: position 1 is the lead story, the next 3 go to "More work". -->
+<script type="application/ld+json" id="projects-data">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "#gretel",
+      "name": "Gretel Alvarez Tang",
+      "jobTitle": "Web Designer",
+      "email": "mailto:gretelalvareztang@gmail.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "Louisville", "addressRegion": "KY" },
+      "sameAs": ["https://github.com/gatang17"]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "#projects",
+      "name": "Featured projects",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "CreativeWork",
+            "identifier": "uncleboojies",
+            "url": "project.html?id=uncleboojies",
+            "name": "Uncle Boojie’s",
+            "headline": "Five pages, five ways to make content easier to read",
+            "alternativeHeadline": "An editorial page, a long historical post, an eleven-chapter document, the Experience page and a cocktail recipe book — each needed its own answer.",
+            "abstract": "Five pages for a bar website, each with a different kind of content.",
+            "text": "During my internship at Andrew Kung Group, I designed five pages for Uncle Boojie’s website. Each one had a different kind of content, and each one needed its own answer to the same question: how do I make this content easier to read, follow and act on?\n\nOn desktop, a side menu keeps all eleven chapters of a long document one click away; on mobile, the same chapters become an accordion. The Experience page became a card system with a request form that fills itself in.\n\nI worked only with the client’s existing text, documented every decision, and presented versions for approval before building the final one.",
+            "genre": "WordPress (Divi)",
+            "dateCreated": "2026",
+            "producer": { "@type": "Organization", "name": "Andrew Kung Group" },
+            "creator": { "@id": "#gretel" },
+            "creditText": "Gretel Alvarez Tang, Web Design Intern",
+            "image": { "@type": "ImageObject", "contentUrl": "images/ub_0d.png", "caption": "The Uncle Boojie’s website, designed and built in WordPress (Divi) within the site’s existing visual style." }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "CreativeWork",
+            "identifier": "hiraldo",
+            "url": "project.html?id=hiraldo",
+            "name": "Hiraldo Wood Resin",
+            "alternativeHeadline": "A design library that turns into a quote request",
+            "abstract": "Online store and custom-order flow for a live-edge wood and resin artist.",
+            "genre": "WooCommerce",
+            "dateCreated": "2026",
+            "creator": { "@id": "#gretel" },
+            "image": { "@type": "ImageObject", "contentUrl": "images/hwr_0d.png" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "CreativeWork",
+            "identifier": "inventrack",
+            "url": "project.html?id=inventrack",
+            "name": "InvenTrack",
+            "alternativeHeadline": "One system for printers, supplies, sales and loans",
+            "abstract": "An inventory app for the JCTC print lab, planned as connected modules instead of separate tables.",
+            "genre": "Web app",
+            "dateCreated": "2026",
+            "creator": { "@id": "#gretel" },
+            "image": { "@type": "ImageObject", "contentUrl": "images/it_0d.png" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "CreativeWork",
+            "identifier": "jgphotography",
+            "url": "project.html?id=jgphotography",
+            "name": "J&G Photography",
+            "alternativeHeadline": "From the gallery to booking, without getting lost",
+            "abstract": "Photography studio website that guides visitors from the gallery to booking.",
+            "genre": "Custom code",
+            "dateCreated": "2025",
+            "creator": { "@id": "#gretel" },
+            "image": { "@type": "ImageObject", "contentUrl": "images/jg_0p.png" }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Review",
+      "itemReviewed": { "@id": "#gretel" },
+      "reviewBody": "She brings creative ideas, but always with the business goal in mind.",
+      "author": { "@type": "Person", "name": "JL. Cespedes", "affiliation": { "@type": "Organization", "name": "J&G Photography" } }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+
+  <div class="dateline kick">
+    <span>Louisville, Kentucky</span>
+    <span>Portfolio Edition — <span id="edition"></span></span>
+    <span>Web Design</span>
+  </div>
+
+  <header class="masthead">
+    <a href="index.html" aria-label="Gretel Alvarez Tang, home">
+      <h1>Gretel Alvarez Tang<span class="us" aria-hidden="true">_</span></h1>
+    </a>
+    <p>Websites, designed &amp; built — with an engineer’s eye for structure.</p>
+  </header>
+
+  <nav class="sections" aria-label="Sections">
+    <a href="index.html" aria-current="page">Front Page</a>
+    <a href="projects.html">Work</a>
+    <a href="resume.html">Resume</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main id="main">
+    <div class="g12 front">
+
+      <aside class="col-l" aria-label="In this edition and about">
+        <section aria-labelledby="toc-h">
+          <h2 id="toc-h" class="num">01<span aria-hidden="true">_</span> <span class="kick" style="color:var(--ink);vertical-align:middle">In this edition</span></h2>
+          <ol class="toc" id="toc"></ol>
+        </section>
+        <section class="bio" aria-labelledby="bio-h">
+          <h2 id="bio-h" class="kick">About the designer</h2>
+          <p class="txt">Computer engineer and former Oracle DBA turned web designer. Photographer for years. Graduating from JCTC’s Web Design program in December 2026.</p>
+          <a href="about.html" class="kick tap">Full profile →</a>
+        </section>
+      </aside>
+
+      <article class="col-c" id="lead" aria-live="polite"></article>
+
+      <aside class="col-r" aria-label="Classifieds, services and testimonial">
+        <section class="classified" aria-labelledby="cl-h">
+          <p class="kick">Classifieds</p>
+          <h2 id="cl-h">Seeking: a web design role<span class="us" aria-hidden="true">_</span></h2>
+          <p class="txt">Web designer who also builds. WordPress, Webflow and custom code. Bilingual, English and Spanish. Graduating December 2026. Also open to website projects.</p>
+          <div class="actions">
+            <a href="contact.html" class="btn">Get in touch →</a>
+            <a href="resume.html" class="tap">Read the resume</a>
+          </div>
+        </section>
+
+        <section aria-labelledby="sv-h">
+          <h2 id="sv-h" class="num">02<span aria-hidden="true">_</span> <span class="kick" style="color:var(--ink);vertical-align:middle">Services</span></h2>
+          <dl class="services">
+            <div><dt>Web design</dt><dd>UI, responsive layouts and visual systems.</dd></div>
+            <div><dt>Web implementation</dt><dd>Custom code, WordPress and Webflow.</dd></div>
+            <div><dt>UX &amp; site structure</dt><dd>Navigation, content hierarchy and user flows.</dd></div>
+          </dl>
+        </section>
+
+        <figure class="quote" id="quote"></figure>
+      </aside>
+    </div>
+
+    <hr class="rule-red">
+    <section class="g12 more" aria-labelledby="more-h">
+      <h2 id="more-h" class="kick">03<span class="us" aria-hidden="true">_</span> More work</h2>
+      <div id="more" style="display:contents"></div>
     </section>
-    
+
+    <section class="g12 process" aria-labelledby="pr-h">
+      <h2 id="pr-h" class="kick">04<span class="us" aria-hidden="true">_</span> Process</h2>
+      <ol class="steps">
+        <li><span class="n">01_</span><strong>Discover</strong><span>Goals, audience and content first.</span></li>
+        <li><span class="n">02_</span><strong>Structure</strong><span>Navigation, hierarchy and flows.</span></li>
+        <li><span class="n">03_</span><strong>Design</strong><span>Type, color, layout and behavior.</span></li>
+        <li><span class="n">04_</span><strong>Implement</strong><span>Built on the platform that fits.</span></li>
+        <li><span class="n">05_</span><strong>Refine</strong><span>Tested and polished across devices.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot kick">
+    <span>© <span id="year"></span> Gretel Alvarez Tang</span>
+    <a class="tap" href="mailto:gretelalvareztang@gmail.com" style="text-transform:none;letter-spacing:.02em">gretelalvareztang@gmail.com</a>
+    <nav aria-label="Social">
+      <a class="tap" href="https://www.linkedin.com/" rel="me noopener">LinkedIn</a>
+      <a class="tap" href="https://github.com/gatang17" rel="me noopener">GitHub</a>
+      <a class="tap" href="https://www.figma.com/" rel="me noopener">Figma</a>
+    </nav>
+  </footer>
 </div>
 
-<div id="hero"></div>
-<style>
+<script>
+(() => {
+  const now = new Date();
+  document.getElementById('edition').textContent =
+    now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  document.getElementById('year').textContent = now.getFullYear();
 
-body{
-  font-family: 'Courier New', Courier, monospace;
-  height: 100vh;
-  padding: 10px 20px 0 20px;
-  
+  // Escape JSON text before putting it into HTML
+  const esc = (s = '') => String(s).replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const link = p => p.url || `project.html?id=${encodeURIComponent(p.id)}`;
+
+  // Image with tinted placeholder; if the file is missing the tint + label stay visible
+  const shot = (p, eager) => `
+    <div class="shot">
+      ${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.title)} website" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="this.remove()">` : ''}
+      <span class="ph kick" aria-hidden="true">${esc(p.title)}</span>
+    </div>`;
+
+  // Read the JSON-LD block in <head> (already in the HTML: no fetch, no server)
+  function readData() {
+    const graph = JSON.parse(document.getElementById('projects-data').textContent)['@graph'] || [];
+    const list = graph.find(n => n['@type'] === 'ItemList') || { itemListElement: [] };
+    const projects = list.itemListElement
+      .slice().sort((a, b) => a.position - b.position)
+      .map(({ item: w }) => ({
+        id: w.identifier, url: w.url, title: w.name,
+        headline: w.headline, tagline: w.alternativeHeadline, summary: w.abstract,
+        description: w.text ? w.text.split(/\n\s*\n/) : null,
+        category: w.genre, year: w.dateCreated,
+        agency: w.producer && w.producer.name,
+        role: w.creditText && w.creditText.split(', ').slice(1).join(', '),
+        cover: w.image && w.image.contentUrl, caption: w.image && w.image.caption
+      }));
+    const testimonials = graph.filter(n => n['@type'] === 'Review').map(r => ({
+      quote: r.reviewBody,
+      author: r.author && r.author.name,
+      company: r.author && r.author.affiliation && r.author.affiliation.name
+    }));
+    return { projects, testimonials };
   }
-  #hero::after {
-  content: "";
-  position: absolute;
-  width: 400px;
-  height: 400px;
-  border-radius: 50%;
-  pointer-events: none;
 
-  left: calc(var(--x) - 5%);
-  top: calc(var(--y) - 10%);
+  function render({ projects = [], testimonials = [] }) {
+    // Position 1 is the lead; the next 3 are "More work"
+    const [lead, ...others] = projects;
+    const rest = others.slice(0, 3);
+    const edition = [lead, ...rest].filter(Boolean);
 
-  background-image: inherit;
-  background-size:400%;
-  background-position: var(--bg-x) var(--bg-y);
+    // 01_ In this edition
+    document.getElementById('toc').innerHTML = edition.map((p, i) => `
+      <li><a href="${link(p)}"><span>${esc(p.title)}</span><span class="kick">p. ${i + 1}</span></a></li>`).join('');
 
-  opacity: var(--opacity);
-  transition: opacity 0.2s ease, left 0.05s, top 0.05s;
-
-  /* Distorsión ojo de pez */
-  filter: url(#fisheye);
-
-  /* Borde sólido y vidrio visible */
-  border: 2px solid rgba(255,255,255,0.8);
-
-  /* Quitar transparencia interna */
-  box-shadow: none;
-  backdrop-filter: none;
-
-  z-index: 2;
-}
-
-
-#hero {
-  --x: 0px;
-  --y: 0px;
-  --bg-x: 50%;
-  --bg-y: 50%;
-  --scale: 0;
-  --visible: hidden;
-
-  background-image: url(/images/hero.png);
-  position: relative;
-  width: 60vw;
-  height: 60vh;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  overflow: hidden;
-}
-</style>
-<script>
-const hero = document.getElementById("hero");
-
-hero.addEventListener("mousemove", (e) => {
-  const rect = hero.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-
-  hero.style.setProperty("--x", `${x}px`);
-  hero.style.setProperty("--y", `${y}px`);
-
-  hero.style.setProperty("--bg-x", `${(x / rect.width) * 100}%`);
-  hero.style.setProperty("--bg-y", `${(y / rect.height) * 100}%`);
-
-  hero.style.setProperty("--scale", "1");
-  hero.style.setProperty("--visible", "visible");
-});
-
-hero.addEventListener("mouseleave", () => {
-  hero.style.setProperty("--scale", "0");
-  hero.style.setProperty("--visible", "hidden");
-});
-</script>
-
-<section id="skills" class="content">
-  <div class="skills-grid">
-
-    <div class="skill">
-      <div class="skill-inner">
-        <h3>HTML</h3>
-        <p>Semantic structure, accessibility, clean markup.</p>
-      </div>
-    </div>
-
-    <div class="skill">
-      <div class="skill-inner">
-        <h3>CSS</h3>
-        <p>Layouts, animations, responsive design.</p>
-      </div>
-    </div>
-
-    <div class="skill">
-      <div class="skill-inner">
-        <h3>JS</h3>
-        <p>DOM, interactions, logic.</p>
-      </div>
-    </div>
-
-    <div class="skill">
-      <div class="skill-inner">
-        <h3>SQL</h3>
-        <p>Queries, joins, optimization.</p>
-      </div>
-    </div>
-
-  </div>
-</section>
-<style>
-  .skills-grid {
-  display: flex;
-  height: 50vh;
-  gap: 0.5rem;
-}
-
-/* celdas */
-.skill {
-  flex: 1; /* todas iguales al inicio */
-  background: #111;
-  color: white;
-  cursor: pointer;
-  overflow: hidden;
-  transition: flex 0.5s ease;
-  position: relative;
-}
-
-/* cuando una está activa */
-.skill.active {
-  flex: 7; /* ~70% */
-}
-
-/* contenido interno */
-.skill-inner {
-  opacity: 0;
-  padding: 2rem;
-  transition: opacity 0.3s ease;
-}
-
-/* solo se lee cuando está expandida */
-.skill.active .skill-inner {
-  opacity: 1;
-}
-
-/* texto mínimo visible cuando está cerrada */
-.skill::after {
-  content: attr(data-title);
-  position: absolute;
-  bottom: 1rem;
-  left: 1rem;
-  opacity: 0.4;
-  font-size: 0.9rem;
-}
-
-</style>
-<script>
-  const skills = document.querySelectorAll('.skill');
-
-skills.forEach(skill => {
-  skill.addEventListener('click', () => {
-
-    // si ya está activa → vuelve al estado inicial
-    if (skill.classList.contains('active')) {
-      skill.classList.remove('active');
-      return;
+    // Lead story
+    if (lead) {
+      const paras = [].concat(lead.description || lead.summary || []);
+      const body = paras.map((t, i) => i === 0
+        ? `<p><span class="drop" aria-hidden="true">${esc(t.charAt(0))}</span><span class="sr">${esc(t.charAt(0))}</span>${esc(t.slice(1))}</p>`
+        : `<p>${esc(t)}</p>`).join('');
+      document.getElementById('lead').innerHTML = `
+        <p class="kick red">Lead case study · ${esc([lead.agency || lead.category, lead.year].filter(Boolean).join(' · '))}</p>
+        <h2 class="lead-h"><a href="${link(lead)}">${esc(lead.headline || lead.title)}</a></h2>
+        ${lead.tagline ? `<p class="deck">${esc(lead.tagline)}</p>` : ''}
+        <figure class="lead-fig">
+          ${shot(lead, true)}
+          ${lead.caption ? `<figcaption>${esc(lead.caption)}</figcaption>` : ''}
+        </figure>
+        <p class="kick">By Gretel Alvarez Tang${lead.role ? ', ' + esc(lead.role) : ''}</p>
+        <div class="cols2">${body}</div>
+        <a href="${link(lead)}" class="more-link tap">Continued in the full case study →</a>`;
     }
 
-    // quita active de todas
-    skills.forEach(s => s.classList.remove('active'));
+    // 03_ More work
+    document.getElementById('more').innerHTML = rest.map(p => `
+      <article class="story">
+        <p class="kick red">${esc([p.category, p.year].filter(Boolean).join(' · '))}</p>
+        <h3><a href="${link(p)}">${esc(p.tagline || p.title)}</a></h3>
+        ${shot(p)}
+        <p class="txt"><strong>${esc(p.title)}.</strong> ${esc(p.summary || '')}</p>
+      </article>`).join('');
 
-    // activa la clicada
-    skill.classList.add('active');
-  });
-});
-
-</script> -->
-<!-- <h1>Visual Design & Implementation Flow</h1>
-<section id="sec_2">
-  <div class="div_grid">
-   
-    <p>The diagram represents the workflow from the initial concept in Figma to the final deployment.
-      Each block symbolizes a key step in the process. The larger Figma block highlights the importance of planning and visual design—while it may not take the most time, it is essential to solidify the idea before building. Subsequent steps progressively transform the concept into a structured, styled, interactive, and finally live website.</p>
-  </div>
- 
-  <div>
-    <img src="/images/diagram/diagram.png" alt="" id="sec_diag">
-  </div>
-  
-</section>
-<style>
-  p{
-    line-height:2rem;
+    // Testimonial
+    const t = testimonials[0];
+    const q = document.getElementById('quote');
+    if (t) q.innerHTML = `
+      <blockquote style="margin:0"><p>“${esc(t.quote)}”</p></blockquote>
+      <figcaption class="kick">— ${esc([t.author, t.company].filter(Boolean).join(', '))}</figcaption>`;
+    else q.remove();
   }
 
-#sec_2{
-  justify-items: center;
-  align-items: center;
-  padding: 3rem;
-  display: grid; 
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1rem;
-
-}
-
-#sec_diag{
-  max-width: clamp(50px, 100%, 750px);
-  height: auto;
-}
-
-
-</style> -->
-<!-- <div class="section">
-  <div class="glass"></div>
-  <h1>Contenido aquí</h1>
-</div>
-
-<style>
-  #flag {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    height: 100vh;
-    transform: rotate(25deg);
-    gap: 5px
+  try {
+    render(readData());
+  } catch (e) {
+    document.getElementById('lead').innerHTML =
+      '<p class="error">Projects could not be loaded: check the JSON in the projects-data block.</p>';
+    console.error(e);
   }
-.glass {
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  pointer-events: none;
-
-  background: linear-gradient(
-    120deg,
-    transparent 40%,
-    rgba(255,255,255,0.3) 50%,
-    transparent 60%
-  );
-
-  transform: translateX(-100%);
-  animation: shine 4s linear infinite;
-}
-
- @keyframes shine {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(100%);
-  }
-}
-</style> -->
-<section id="projects" class="content">
-  <div style="padding: 2rem;">
-    <div style="border-bottom: solid; margin-bottom: 4rem;padding: 2rem;">
-      <h2 class="title">Projects</h2>
-    </div>
-    <div id="p_container">
-      <!-- GRID original para móvil -->
-      <div id="projects-grid"></div>
-
-      <!-- FILM CAROUSEL -->
-      <div id="film-projects">
-        <div class="film-row film-row-top">
-          <div class="film-track" id="film-track-top"></div>
-        </div>
-        <div class="film-row film-row-bottom">
-          <div class="film-track" id="film-track-bottom"></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<style>
-  /* ===== FILM CAROUSEL ===== */
-#film-projects {  overflow: hidden;  position: relative;  padding: 4rem 0;   background: #d5d4d1; /* gris muy oscuro o negro */}
-/* Cada fila */
-.film-row {  position: relative;  overflow: hidden;  margin-bottom: 2rem;}
-/* Gradientes tipo rollo */
-.film-row-top::before,.film-row-top::after,
-.film-row-bottom::before,.film-row-bottom::after {
-  content: "";  position: absolute;  top: 0;  width: 200px; /* ajustable */  height: 100%;  z-index: 2;  pointer-events: none;}
-/* Track que se mueve */
-.film-track {  display: flex;  gap: 2rem;  width: max-content;  animation: scrollLeft 40s linear infinite;}
-
-.film-row-bottom .film-track {  animation: scrollRight 40s linear infinite;}
-
-/* Animaciones */
-@keyframes scrollLeft {  from { transform: translateX(0); }  to { transform: translateX(-50%); }}
-
-@keyframes scrollRight {  from { transform: translateX(0); }  to { transform: translateX(50%); } /* se mueve al contrario */}
-
-/* Cards */
-.film-card {  position: relative;  width: 400px; /* ajustable */  flex-shrink: 0;  cursor: pointer;}
-.film-card img {  width: 100%;  display: block;  filter: grayscale(100%);  transition: filter 0.4s ease;}
-/* Overlay */
-.film-overlay {  position: absolute;  inset: 0;  background: rgba(0,0,0,0.4);  color: white;  padding: 1rem;  display: flex;
-  align-items: flex-end;  opacity: 0;  transition: opacity 0.3s ease;  font-size: 0.9rem;}
-
-/* Hover effects */
-.film-card:hover img { filter: grayscale(0%); }
-.film-card:hover .film-overlay { opacity: 1; }
-
-/* Pausar animación cuando se hace hover */
-.film-row:hover .film-track { animation-play-state: paused; }
-
-/* === GRID original (para móvil) === */
-#projects-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-#film-projects { display: none; }
-
-/* === Contenedor máximo 2000px y centrado === */
-#p_container {  display: grid;  max-width: 2000px;  margin: 0 auto;  padding: 0 2rem;  justify-items: center;}
-
-/* === Tablet: 768px - 1024px === */
-@media (min-width: 768px) and (max-width: 1024px) {  #projects-grid { display: none; }  #film-projects { display: block; }}
-
-/* === Desktop: 1025px+ === */
-@media (min-width: 1025px) {  #projects-grid { display: none; }  #film-projects { display: block; }}
-
-/* === Móvil: <768px === */
-@media (max-width: 767px) { 
-   #film-projects { display: none; }
-   
-   #p_container{display: grid; max-width: 2000px;  margin: 0 auto;  padding:0 15rem 0 15rem;  justify-items: center; } 
-  .cont_descript {    position: relative;    display: inline-block;    text-align: center;  }  
-  .p_hover {position: absolute;    top: 50%;    left: 50%;transform: translate(-50%, -50%);    padding: 1px 1px;    border-radius: 3px;
-    font-weight: bold;    visibility: hidden;    opacity: 0;transition: opacity 0.3s ease;    pointer-events: none; /* evita que interrumpa el click */
-    z-index: 1; /*este hace q se ponga delante de todo*/font-size: 2rem;  }  
-  .card-img-top{height: 20px;}
-  .cont_descript:hover .p_hover{ /*esto hace q se haga visible*/    visibility: visible;    opacity: 1;  }
-  .image-wrapper { position: relative;  overflow: hidden;}
-  .image-wrapper img {width: 100%;display: block;}
-  .overlay { position: absolute;inset: 0;  background: rgba(0, 0, 0, 0.45);  /* NO muy oscuro */ color: white;   padding: 1rem;   opacity: 0; transition: opacity 0.25s ease;    display: flex;
-      align-items: flex-end;  /* texto abajo */  font-size: 0.85rem;   line-height: 1.4; }
-  .image-wrapper:hover .overlay {  opacity: 1; }
-  #projects-grid { min-width: 100%; display: grid;  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));    gap: 2rem;  } 
-}
-</style>
-
-<script>
- const topTrack = document.getElementById("film-track-top");
-const bottomTrack = document.getElementById("film-track-bottom");
-
-fetch("./data/projects.json")
-  .then(res => res.json())
-  .then(data => {
-    const projects = data.projects;
-
-    function createFilmCard(project) {
-      const card = document.createElement("div");
-      card.classList.add("film-card");
-      card.dataset.id = project.id;
-
-      const img = document.createElement("img");
-      img.src = project.images[0] || "images/placeholder.png";
-      img.alt = project.title;
-
-      const overlay = document.createElement("div");
-      overlay.classList.add("film-overlay");
-      overlay.textContent = project.title;
-
-      card.appendChild(img);
-      card.appendChild(overlay);
-
-      card.addEventListener("click", () => {
-        sessionStorage.setItem("selectedProject", project.id);
-        window.location.href = "p_descript.html";
-      });
-
-      return card;
-    }
-
-    // Fila superior: orden normal
-    projects.forEach(project => topTrack.appendChild(createFilmCard(project)));
-
-    // Fila inferior: orden invertido
-    projects.slice().reverse().forEach(project => bottomTrack.appendChild(createFilmCard(project)));
-
-    // Duplicar para loop infinito
-    projects.forEach(project => topTrack.appendChild(createFilmCard(project)));
-    projects.slice().reverse().forEach(project => bottomTrack.appendChild(createFilmCard(project)));
-  });
-
-
+})();
 </script>
-
-<div id="contact">
-  <div class="contForm">
-    <form>
-
-      <div class="field-group">
-        <label for="name">Name</label>
-        <input id="name" type="text" />
-      </div>
-
-      <div class="field-group">
-        <label for="email">Email</label>
-        <input id="email" type="email" />
-      </div>
-
-      <div class="field-group">
-        <label for="message">Message</label>
-        <textarea id="message"></textarea>
-      </div>
-
-      <button type="submit">Send</button>
-
-    </form>
-  </div>
-</div>
-
-<style>
-  /* CONTENEDOR CENTRADO */
-.contForm {
-  display: flex;
-  justify-content: center;
-  padding: 4rem 1rem;
-}
-
-/* CARD DEL FORM */
-.contForm form {
-  width: 100%;
-  max-width: 900px;
-
-  background: #ffffff;
-  padding: 3rem;
-  border-radius: 14px;
-
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-
-  display: flex;
-  flex-direction: column;
-  gap: 1.8rem;
-}
-
-
-/* FILAS LABEL + INPUT (GRID PERFECTO PARA FORMS) */
-.field-group {
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  align-items: center;
-  gap: 1.2rem;
-}
-
-
-/* LABEL */
-label {
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  letter-spacing: 1px;
-  color: #666;
-}
-
-
-/* INPUTS */
-input,
-textarea {
-  width: 100%;
-  padding: 0.7rem 0;
-
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid #d0d0d0;
-
-  font-size: 1rem;
-  transition: all 0.25s ease;
-}
-
-
-/* FOCUS BONITO */
-input:focus,
-textarea:focus {
-  outline: none;
-  border-bottom-color: #000;
-  border-bottom-width: 3px;
-}
-
-
-/* TEXTAREA */
-textarea {
-  min-height: 140px;
-  resize: vertical;
-}
-
-
-/* BOTÓN MODERNO */
-button {
-  align-self: flex-end;
-  padding: 0.8rem 2rem;
-
-  background: #111;
-  color: white;
-  border: none;
-  border-radius: 8px;
-
-  cursor: pointer;
-  font-weight: 600;
-
-  transition: all 0.2s ease;
-}
-
-button:hover {
-  transform: translateY(-2px);
-  opacity: 0.9;
-}
-</style>
-
-
-<section class="additional-work">
-  <div class="container">
-    <!-- Header -->
-    <div class="header">
-      <a href="index.html" class="back-link">← Back to Portfolio</a>
-      <h1>Additional Work</h1>
-      <p>A curated collection of photography, graphic design, and experimental coding — creative explorations that sit alongside my main projects.</p>
-    </div>
-
-    <!-- Grid -->
-    <div class="grid">
-      <div class="card">
-        <img src="images/bubbles.png" alt="Interactive Bubbles" />
-        <div class="overlay">
-          <span class="category">Creative Coding</span>
-          <h3>Interactive Bubbles</h3>
-          <p>Custom-coded background animation exploring user interaction</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <img src="images/photo.png" alt="Photo Experiment" />
-        <div class="overlay">
-          <span class="category">Photography</span>
-          <h3>Photo Experiment</h3>
-          <p>A creative photography project exploring light and motion</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <img src="images/photo.png" alt="Photo Experiment" />
-        <div class="overlay">
-          <span class="category">Photography</span>
-          <h3>Photo Experiment</h3>
-          <p>A creative photography project exploring light and motion</p>
-        </div>
-      </div>
-
-  <div class="card">
-        <img src="images/photo.png" alt="Photo Experiment" />
-        <div class="overlay">
-          <span class="category">Photography</span>
-          <h3>Photo Experiment</h3>
-          <p>A creative photography project exploring light and motion</p>
-        </div>
-      </div>
-      <div class="card">
-        <img src="images/photo.png" alt="Photo Experiment" />
-        <div class="overlay">
-          <span class="category">Photography</span>
-          <h3>Photo Experiment</h3>
-          <p>A creative photography project exploring light and motion</p>
-        </div>
-      </div>
-      <div class="card">
-        <img src="images/photo.png" alt="Photo Experiment" />
-        <div class="overlay">
-          <span class="category">Photography</span>
-          <h3>Photo Experiment</h3>
-          <p>A creative photography project exploring light and motion</p>
-        </div>
-      </div>
-      <div class="card">
-        <img src="images/photo.png" alt="Photo Experiment" />
-        <div class="overlay">
-          <span class="category">Photography</span>
-          <h3>Photo Experiment</h3>
-          <p>A creative photography project exploring light and motion</p>
-        </div>
-      </div>
-      <div class="card">
-        <img src="images/photo.png" alt="Photo Experiment" />
-        <div class="overlay">
-          <span class="category">Photography</span>
-          <h3>Photo Experiment</h3>
-          <p>A creative photography project exploring light and motion</p>
-        </div>
-      </div>
-
-
-
-      <!-- Agrega más cards aquí -->
-    </div>
-  </div>
-</section>
-
-<style>
-  /* General layout */
-body {
-  font-family: 'Arial', sans-serif;
-  background-color: #f8f8f8;
-  color: #222;
-  margin: 0;
-  padding: 0;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem;
-}
-
-/* Header */
-.header {
-  margin-bottom: 2rem;
-}
-
-.header .back-link {
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  color: #888;
-  text-decoration: none;
-  letter-spacing: 0.1em;
-}
-
-.header .back-link:hover {
-  color: #0077ff;
-}
-
-.header h1 {
-  font-size: clamp(2.5rem, 6vw, 5rem);
-  margin: 0.5rem 0;
-}
-
-.header p {
-  font-size: 0.9rem;
-  max-width: 600px;
-  color: #555;
-}
-
-/* Grid */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-}
-
-/* Card */
-.card {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 1 / 1; /* mantiene cuadrado */
-  background-color: #ddd;
-  cursor: pointer;
-}
-
-.card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease-out;
-}
-
-.card:hover img {
-  transform: scale(1.05);
-}
-
-/* Overlay */
-.card .overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background-color: rgba(248, 248, 248, 0.9);
-  padding: 1rem;
-  transform: translateY(100%);
-  opacity: 0;
-  transition: all 0.4s ease-out;
-}
-
-.card:hover .overlay {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.overlay .category {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #0077ff;
-  display: block;
-  margin-bottom: 0.3rem;
-}
-
-.overlay h3 {
-  margin: 0.2rem 0;
-  font-size: 1.1rem;
-}
-
-.overlay p {
-  font-size: 0.75rem;
-  color: #555;
-  margin: 0;
-}
-</style>
-
-
-<div class="hero">
-  <div class="img"></div>
-  <div class="content">
-    <h2>About Aurora</h2>
-    <p>Your text goes here</p>
-  </div>
-</div>
-
-<style>
-.hero{
-  position: relative;
-  background-color: rgb(160, 137, 99);
-  height: 500px;
-  overflow: hidden;
-}
-
-/* IMAGEN */
-.img{
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 60%;
-  height: 100%;
-  background-image: url(images/about/cstudy/splash.png);
-  background-repeat: no-repeat;
-  background-size: cover;
-  border-radius: 500px 0 0 500px;
-}
-
-/* TEXTO */
-.content{
-  position: relative;
-  z-index: 2;
-  color: rgb(228, 228, 228);
-  padding: 80px;
-  max-width: 40%;
-}
-
-@media (max-width: 768px){
-
-.hero{
-  display: flex;
-  flex-direction: column;
-  height: auto;
-  align-items: center; /* centra todo horizontalmente */
-  text-align: center;  /* centra el texto */
-}
-
-/* IMAGEN arriba */
-.img{
-  position: relative;
-  width: 100%;
-  height: 300px;
-  left: 0;
-
-  border-radius: 0 0 450px 450px;
-}
-
-/* TEXTO debajo centrado */
-.content{
-  position: relative;
-  max-width: 90%;
-  padding: 30px;
-}
-}
-
-
-</style>
+</body>
+</html>

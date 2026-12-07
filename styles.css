@@ -6,7 +6,7 @@
    3.  Reusable components (buttons, mosaic)
    4.  Header
    5.  Footer
-   6.  Sidebar menu + navigation (home)
+   6.  Sidebar menu + navigation (home)  ← MENÚ LATERAL (se ajusta a la altura)
    7.  Home — hero
    8.  Shared section heading (title left | intro right)
    9.  Home — case studies
@@ -556,8 +556,17 @@ body.menu-open {
 
 /* =============================
    6. SIDEBAR MENU + NAVIGATION (home)
+   ⚠ MENÚ LATERAL DEL HOME. Si algo se corta o se desajusta, es aquí.
+   Todo se mide con vh (alto de pantalla) para que quepa en laptops.
+   Orden de la sección:
+     6.1 Contenedor (#menu_dtk, .div_menu_home)
+     6.2 Logo
+     6.3 Links
+     6.4 Hover / estados
+   Para cambiar tamaños: edita solo los clamp(mínimo, vh, máximo).
 ============================= */
 
+/* ---------- 6.1 Contenedor ---------- */
 #menu_dtk {
   top: 0;
   left: 0;
@@ -568,27 +577,24 @@ body.menu-open {
 }
 
 .div_menu_home {
-  display: grid;
-  grid-template-columns: 1fr;
-  justify-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
   min-width: 350px;
   height: 100vh;
-  padding-right: 1rem;
+  height: 100dvh;
+  padding: clamp(0.5rem, 3vh, 2rem) 1rem clamp(0.5rem, 3vh, 2rem) 0;
+  overflow-y: auto;
+  scrollbar-width: none;
   text-align: right;
   border-right: 0.25px solid rgba(63, 69, 80, 0.35);
-}
-
-.div_menu_home .m_text,
-.div_menu_home i {
-  font-size: 1.65rem;
-  font-weight: 100;
 }
 
 .sec_menu {
   display: flex;
   flex-direction: column;
-  padding: 35px;
-  padding-top: 5em;
+  padding: clamp(0.5rem, 4vh, 5em) 35px clamp(0.5rem, 2vh, 35px);
   text-align: left;
 }
 
@@ -598,12 +604,12 @@ body.menu-open {
   padding: 0;
 }
 
-/* ---------- Logo ---------- */
+/* ---------- 6.2 Logo ---------- */
 #logo_container {
   position: relative;
   width: 140px;
-  height: 420px;
-  margin: 0 auto 2rem;
+  height: clamp(100px, 30vh, 420px);
+  margin: 0 auto clamp(0.5rem, 2vh, 2rem);
   overflow: hidden;
 }
 
@@ -641,17 +647,18 @@ body.menu-open {
   transition: top 0.35s linear, bottom 0.35s linear, opacity 0.25s ease;
 }
 
-.logo-mosaic .line.top {
-  top: 0;
-}
+.logo-mosaic .line.top { top: 0; }
+.logo-mosaic .line.bottom { bottom: 0; }
 
-.logo-mosaic .line.bottom {
-  bottom: 0;
-}
-
-/* ---------- Links ---------- */
+/* ---------- 6.3 Links ---------- */
 .nav-link {
-  margin-bottom: 1.5rem;
+  margin-bottom: clamp(0.35rem, 2.2vh, 1.5rem);
+}
+
+.div_menu_home .m_text,
+.div_menu_home i {
+  font-size: clamp(1.1rem, 3.2vh, 1.65rem);
+  font-weight: 100;
 }
 
 .m_text {
@@ -662,13 +669,9 @@ body.menu-open {
   transition: transform 0.3s ease, color 0.3s ease;
 }
 
-.m_text:hover {
-  color: var(--primary-yellow);
-}
-
-.m_off_text {
-  color: var(--background-color);
-}
+/* ---------- 6.4 Hover / estados ---------- */
+.m_text:hover { color: var(--primary-yellow); }
+.m_off_text { color: var(--background-color); }
 
 
 /* =============================

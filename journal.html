@@ -96,8 +96,9 @@ a:hover{text-decoration-color:var(--gold)}
 .principles article{padding-top:14px}
 .principles h3{margin:6px 0 4px;font-family:var(--grot);font-size:22px;font-weight:700}
 .principles p{margin:0;font-size:15px;line-height:1.5}
-.brings{grid-column:1 / -1;margin:0;padding:0;list-style:none;columns:2;column-gap:var(--gutter)}
-.brings li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--ink);font-size:15px;line-height:1.5}
+/* A real grid: items side by side share the row height, so their rules line up */
+.brings{grid-column:1 / -1;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,auto);grid-auto-flow:column;column-gap:var(--gutter)}
+.brings li{padding:10px 0;border-top:1px solid var(--ink);font-size:15px;line-height:1.5}
 .about-links{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:0 32px;border-top:1px solid var(--ink);padding-top:6px}
 .about-links a{text-decoration:none}
 .about-links a:hover,.about-links a:focus-visible{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:6px}
@@ -152,8 +153,10 @@ a:hover{text-decoration-color:var(--gold)}
 .story-link{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 /* Reusable story layout (zigzag): title box, then text + image, then image + text */
 .stories-list{display:contents}
-.stories-intro{grid-column:1 / span 8;columns:2;column-gap:var(--gutter);column-rule:1px solid var(--ink);font-size:16px;margin-bottom:8px}
-.stories-intro p{margin:0 0 12px}
+/* Newspaper columns: same width, no rule between them, room before the index */
+.stories-intro{grid-column:1 / -1;columns:2;column-gap:var(--gutter);font-size:16px;margin-bottom:clamp(40px,5vw,64px);orphans:2;widows:2}
+.stories-intro p{margin:0}
+.stories-intro p + p{text-indent:1.5em}   /* newspaper style: indent, no gap, so columns stay even */
 .story-index{grid-column:1 / -1;margin-bottom:24px}
 .story-index ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));column-gap:var(--gutter);border-bottom:1px solid var(--ink)}
 .story-index a{display:block;height:100%;padding:12px 12px 16px;border-top:1px solid var(--ink);color:var(--ink);text-decoration:none;min-height:44px;transition:background-color .2s}
@@ -198,7 +201,7 @@ a:hover{text-decoration-color:var(--gold)}
   .masthead{padding:16px 0 32px;row-gap:20px}
   .front{padding-top:48px;row-gap:56px}
   .lead-body{row-gap:36px}
-  .stories-intro{columns:1}
+
   .story-index ol{grid-template-columns:1fr}
   .story-index a{padding:10px 12px}
   .story-index .h{font-size:17px}
@@ -213,12 +216,14 @@ a:hover{text-decoration-color:var(--gold)}
   .eds-note p{columns:1;font-size:15px}
   .lead-body{grid-template-columns:1fr}
   .lead-body > *{grid-column:1 / -1 !important}
-  .copy,.brings{columns:1}
+  .copy{columns:1}
+  .brings{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
   .principles{grid-template-columns:1fr}
   .classifieds{position:static}
   .rail{position:static}
   .compare{grid-template-columns:1fr 1fr}
 }
+@media (max-width:767px){ .stories-intro{columns:1} }
 @media (max-width:520px){ .compare{grid-template-columns:1fr} }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>

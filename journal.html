@@ -179,6 +179,7 @@ a:hover{text-decoration-color:var(--gold)}
   "sameAs": ["https://www.linkedin.com/in/grete88/", "https://github.com/gatang17"]
 }
 </script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.css">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -219,7 +220,7 @@ a:hover{text-decoration-color:var(--gold)}
           <p class="byline kick">By Gretel Álvarez Tang</p>
 
           <figure class="portrait">
-            <img src="images/projects/personal/0-2.jpg" alt="Portrait of Gretel Álvarez Tang" fetchpriority="high">
+            <a href="images/projects/personal/0-2.jpg" data-fancybox="journal-about" data-caption="Gretel Álvarez Tang"><img src="images/projects/personal/0-2.jpg" alt="Portrait of Gretel Álvarez Tang" fetchpriority="high"></a>
             <figcaption>“I see design as a way to organize ideas, emotions, and visual signals into something people can understand and connect with.”</figcaption>
           </figure>
 
@@ -295,10 +296,10 @@ a:hover{text-decoration-color:var(--gold)}
       </article>
 
       <div class="compare" aria-label="Version 1 and Version 2, side by side">
-        <figure><div class="pair"><a href="images/notes/v1_hero.jpg"><img src="images/notes/v1_hero.jpg" alt="Hero, version 1" loading="lazy"></a><a href="images/notes/v2_hero.jpg"><img src="images/notes/v2_hero.jpg" alt="Hero, version 2" loading="lazy"></a></div><figcaption>Hero · v1 → v2</figcaption></figure>
-        <figure><div class="pair"><a href="images/notes/v1_work.jpg"><img src="images/notes/v1_work.jpg" alt="Work section, version 1" loading="lazy"></a><a href="images/notes/v2_work.jpg"><img src="images/notes/v2_work.jpg" alt="Work section, version 2" loading="lazy"></a></div><figcaption>Work · client work first</figcaption></figure>
-        <figure><div class="pair"><a href="images/notes/v1_contact.jpg"><img src="images/notes/v1_contact.jpg" alt="Contact, version 1" loading="lazy"></a><a href="images/notes/v2_contact.jpg"><img src="images/notes/v2_contact.jpg" alt="Contact, version 2" loading="lazy"></a></div><figcaption>Contact · a peach panel</figcaption></figure>
-        <figure><div class="pair"><a href="images/notes/v1_footer.jpg"><img src="images/notes/v1_footer.jpg" alt="Footer, version 1" loading="lazy"></a><a href="images/notes/v2_footer.jpg"><img src="images/notes/v2_footer.jpg" alt="Footer, version 2" loading="lazy"></a></div><figcaption>Footer · just the name</figcaption></figure>
+        <figure><div class="pair"><a href="images/notes/v1_hero.jpg" data-fancybox="journal-notes" data-caption="Hero, version 1"><img src="images/notes/v1_hero.jpg" alt="Hero, version 1" loading="lazy"></a><a href="images/notes/v2_hero.jpg" data-fancybox="journal-notes" data-caption="Hero, version 2"><img src="images/notes/v2_hero.jpg" alt="Hero, version 2" loading="lazy"></a></div><figcaption>Hero · v1 → v2</figcaption></figure>
+        <figure><div class="pair"><a href="images/notes/v1_work.jpg" data-fancybox="journal-notes" data-caption="Work section, version 1"><img src="images/notes/v1_work.jpg" alt="Work section, version 1" loading="lazy"></a><a href="images/notes/v2_work.jpg" data-fancybox="journal-notes" data-caption="Work section, version 2"><img src="images/notes/v2_work.jpg" alt="Work section, version 2" loading="lazy"></a></div><figcaption>Work · client work first</figcaption></figure>
+        <figure><div class="pair"><a href="images/notes/v1_contact.jpg" data-fancybox="journal-notes" data-caption="Contact, version 1"><img src="images/notes/v1_contact.jpg" alt="Contact, version 1" loading="lazy"></a><a href="images/notes/v2_contact.jpg" data-fancybox="journal-notes" data-caption="Contact, version 2"><img src="images/notes/v2_contact.jpg" alt="Contact, version 2" loading="lazy"></a></div><figcaption>Contact · a peach panel</figcaption></figure>
+        <figure><div class="pair"><a href="images/notes/v1_footer.jpg" data-fancybox="journal-notes" data-caption="Footer, version 1"><img src="images/notes/v1_footer.jpg" alt="Footer, version 1" loading="lazy"></a><a href="images/notes/v2_footer.jpg" data-fancybox="journal-notes" data-caption="Footer, version 2"><img src="images/notes/v2_footer.jpg" alt="Footer, version 2" loading="lazy"></a></div><figcaption>Footer · just the name</figcaption></figure>
       </div>
     </section>
 
@@ -314,7 +315,7 @@ a:hover{text-decoration-color:var(--gold)}
         <p class="kick">Agency report · Andrew Kung Group · 2026</p>
         <h3 id="akg-h"><a href="index.html#agency-work" style="text-decoration:none">Learning to design inside an agency team</a></h3>
         <figure>
-          <img src="images/projects/pedestal/pd_0d.jpg" alt="Pages of the Pedestal website" loading="lazy">
+          <a href="images/projects/pedestal/pd_0d.jpg" data-fancybox="journal-work" data-caption="Pedestal, the launch website for Andrew Kung Group's new agency."><img src="images/projects/pedestal/pd_0d.jpg" alt="Pages of the Pedestal website" loading="lazy"></a>
           <figcaption>Pedestal, the launch website for Andrew Kung Group's new agency.</figcaption>
         </figure>
         <div class="copy2">
@@ -371,6 +372,13 @@ a:hover{text-decoration-color:var(--gold)}
         '<li><a href="projects.html"><span class="n">→</span><span class="t">All projects</span><span></span></a></li>';
     });
 })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.js"></script>
+<script>
+  // Same lightbox settings as the rest of the site (project and notes galleries)
+  if (window.Fancybox) {
+    Fancybox.bind("[data-fancybox^='journal-']", { infinite: false, Toolbar: true, closeButton: 'top' });
+  }
 </script>
 </body>
 </html>

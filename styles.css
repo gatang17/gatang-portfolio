@@ -455,6 +455,11 @@ body.menu-open {
   overflow: hidden;
 }
 
+/* Mobile menu open: the logo steps out, only the links remain */
+body.menu-open #img_logoh {
+  visibility: hidden;
+}
+
 
 /* =============================
    5. FOOTER
@@ -1536,6 +1541,10 @@ h2 .cursor {
   color: rgba(39, 44, 53, 0.6);
 }
 
+.projects-archive--agency {
+  margin-bottom: 5rem;
+}
+
 .archive-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2203,6 +2212,10 @@ h2 .cursor {
   height: auto;
 }
 
+.notes-shot .case-journal-link {
+  margin: 0.75rem 0 0;
+}
+
 .notes-shot figcaption {
   margin-top: 0.6rem;
   font-size: 0.85rem;
@@ -2699,6 +2712,17 @@ header .nav-link {
     width: min(100%, calc(100% - 2rem));
   }
 
+  /* Mobile: the top block lines up with the content below (1rem sides) */
+  .resume-page-body .resume-hero {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .resume-page-body .breadcrumb-nav {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
   .resume-layout {
     grid-template-columns: 1fr;
   }
@@ -2813,6 +2837,11 @@ header .nav-link {
   .footer-name span {
     display: block;
     width: fit-content;
+  }
+
+  /* "Álvarez" is the longest word: a bit smaller so it runs about as wide as "Gretel" */
+  .footer-name span:nth-child(2) {
+    font-size: 0.81em;
   }
 }
 

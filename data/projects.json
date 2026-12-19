@@ -155,7 +155,11 @@
           "extra": [
             {
               "src": "images/notes/v2_paper.jpg",
-              "caption": "A Designer's Journal: the portfolio as a newspaper front page"
+              "caption": "A Designer's Journal: the portfolio as a newspaper front page",
+              "link": {
+                "href": "journal.html",
+                "label": "Read the Journal →"
+              }
             }
           ]
         }

@@ -552,7 +552,14 @@ function renderProjectsArchive(data) {
       </a>`;
   }
 
-  listing.innerHTML = rest.map(createArchiveProjectCard).join('');
+  // Agency projects get their own group first; the rest follow
+  const agencyListing = document.getElementById('projects-agency');
+  const agency = agencyListing ? rest.filter((p) => p.group === 'agency') : [];
+  if (agencyListing) {
+    agencyListing.innerHTML = agency.map(createArchiveProjectCard).join('');
+    agencyListing.closest('section').hidden = agency.length === 0;
+  }
+  listing.innerHTML = rest.filter((p) => !agency.includes(p)).map(createArchiveProjectCard).join('');
 }
 
 
@@ -885,6 +892,7 @@ function notesShot(img) {
         <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.caption || '')}" loading="lazy" decoding="async">
       </a>
       ${img.caption ? `<figcaption>${escapeHtml(img.caption)}</figcaption>` : ''}
+      ${img.link?.href ? `<p class="case-journal-link"><a href="${escapeHtml(img.link.href)}">${escapeHtml(img.link.label || 'Read more →')}</a></p>` : ''}
     </figure>`;
 }
 

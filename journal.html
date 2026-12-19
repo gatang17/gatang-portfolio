@@ -70,10 +70,6 @@ a:hover{text-decoration-color:var(--gold)}
 .eds-note .kick{grid-column:1 / span 3}
 .eds-note p{grid-column:4 / span 6;margin:0;font-size:16px;line-height:1.55;max-width:62ch}
 .masthead .sub{grid-column:10 / span 3;margin:0;font-family:var(--grot);font-size:20px;line-height:1.2;font-weight:600}
-.sections{display:flex;flex-wrap:wrap;gap:0 28px;padding:4px 0}
-.sections a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-.sections a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:6px}
-.sections .back{margin-left:auto}
 
 /* Section heads: number + label + rule */
 .sec-head{display:flex;align-items:baseline;gap:16px;padding:14px 0 28px}
@@ -102,6 +98,9 @@ a:hover{text-decoration-color:var(--gold)}
 .principles p{margin:0;font-size:15px;line-height:1.5}
 .brings{grid-column:1 / -1;margin:0;padding:0;list-style:none;columns:2;column-gap:var(--gutter)}
 .brings li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--ink);font-size:15px;line-height:1.5}
+.about-links{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:0 32px;border-top:1px solid var(--ink);padding-top:6px}
+.about-links a{text-decoration:none}
+.about-links a:hover,.about-links a:focus-visible{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:6px}
 
 /* Classifieds: availability + contact, sticky on desktop */
 .rail{grid-column:9 / span 4;position:sticky;top:24px;align-self:start;display:flex;flex-direction:column;gap:20px;min-width:0}
@@ -192,7 +191,13 @@ a:hover{text-decoration-color:var(--gold)}
 
 /* Phone: one column, classifieds right after the front page article */
 @media (max-width:900px){
-  :root{--side:18px;--gutter:20px}
+  :root{--side:24px;--gutter:24px}
+  /* Masthead on a phone: name on its own line, then the edition lines, with air */
+  .dateline{flex-direction:column;align-items:flex-start;gap:6px;padding:8px 0 16px}
+  .dateline .home-link{margin-bottom:10px}
+  .masthead{padding:16px 0 32px;row-gap:20px}
+  .front{padding-top:48px;row-gap:56px}
+  .lead-body{row-gap:36px}
   .stories-intro{columns:1}
   .story-index ol{grid-template-columns:1fr}
   .story-index a{padding:10px 12px}
@@ -204,7 +209,7 @@ a:hover{text-decoration-color:var(--gold)}
   .story-zigzag > *{grid-column:1 !important;grid-row:auto !important}
   .g12 > *{grid-column:1 / -1 !important}
   .masthead h1{font-size:clamp(38px,11.5vw,60px)}
-  .eds-note{padding:14px 0;row-gap:6px}
+  .eds-note{padding:24px 0;row-gap:10px}
   .eds-note p{columns:1;font-size:15px}
   .lead-body{grid-template-columns:1fr}
   .lead-body > *{grid-column:1 / -1 !important}
@@ -213,8 +218,6 @@ a:hover{text-decoration-color:var(--gold)}
   .classifieds{position:static}
   .rail{position:static}
   .compare{grid-template-columns:1fr 1fr}
-  .sections .back{margin-left:0}
-  .dateline{justify-content:flex-start}
 }
 @media (max-width:520px){ .compare{grid-template-columns:1fr} }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -251,15 +254,6 @@ a:hover{text-decoration-color:var(--gold)}
     <p class="sub">The personal edition of <a href="index.html">Gretel Álvarez Tang</a>, Web &amp; UI designer.</p>
   </header>
 
-  <hr class="rule">
-  <nav class="sections" aria-label="In this edition">
-    <a href="index.html">Home</a>
-    <a href="#about">About</a>
-    <a href="#notes">Designer Notes</a>
-    <a href="#stories">Stories</a>
-    <a href="#contact">Contact</a>
-    <a class="back" href="resume.html">Resume</a>
-  </nav>
   <hr class="rule">
 
   <!-- Editor's note: why this page exists -->
@@ -306,6 +300,8 @@ a:hover{text-decoration-color:var(--gold)}
             <li>I like building projects that feel personal instead of generic.</li>
             <li>I pay attention to the relationship between color, emotion, hierarchy, and user experience.</li>
           </ul>
+
+          <p class="about-links kick"><a class="tap" href="resume.html">Resume →</a><a class="tap" href="index.html?section=contact">Contact →</a></p>
         </div>
       </article>
 

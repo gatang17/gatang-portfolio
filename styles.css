@@ -2869,6 +2869,42 @@ header .nav-link {
   .home-main {
     flex: 1 1 auto;
     min-width: 0;
+    /* Where the hero text starts: hero padding + its inner padding */
+    --home-inset: calc(clamp(20px, 5vw, 3rem) + 2rem);
+  }
+
+  /* One centered box for the whole Home: the hero text and every section
+     start at its left edge. The hero background still fills the width. */
+  .home-main .section-shell,
+  .home-main .con_hero {
+    width: min(1200px, calc(100% - 2 * var(--home-inset)));
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .home-main .cont_index {
+    flex: 1 1 auto;   /* the hero row fills the column, so its box can center */
+  }
+
+  .home-main .con_hero {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .home-main .con_hero_sub {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* Running text keeps a comfortable reading measure; headings, images and grids stay wide */
+  .home-main .section-shell p {
+    max-width: 65ch;
+  }
+
+  /* A heading with no intro beside it (Agency Work) gets the whole row */
+  .home-main .section-heading > div:only-child {
+    grid-column: 1 / -1;
   }
 
   /* The sidebar already holds the menu: no top header on the Home */

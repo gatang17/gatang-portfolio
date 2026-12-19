@@ -1836,7 +1836,7 @@ h2 .cursor {
   font-size: clamp(3rem, 6vw, 5rem);
   font-weight: 700;
   line-height: 0.85;
-  color: var(--accent-rose);
+  color: var(--primary-yellow)   /* numbers are gold everywhere, like the Journal */;
 }
 
 .case-chapter-label {

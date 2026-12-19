@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <!-- Google tag (gtag.js) — only on the published site, not local/dev -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) — only on the published site, not local/dev -->
 <script>
   (function () {
     var host = location.hostname;
@@ -21,208 +23,53 @@
     gtag('config', 'G-BYEHMP81Y0');
   })();
 </script>
-
-  <title>Gretel Alvarez Tang - Graphic Designer Portfolio</title>
- 
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap" rel="stylesheet">
-
-
-  
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&family=Geist:wght@400;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Inconsolata:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.css">
-  <link rel="stylesheet" href="styles.css" />
-
-
-  <style>
-    :root {
-      --font-heading: 'Bricolage Grotesque', system-ui, sans-serif;
-      --font-body: 'Geist', system-ui, sans-serif;
-      --color-font-body: #272c35;
-      --background-color: #f2e6d9;
-      --background-soft: #efe2d2;
-      --soft-color: #272c35;
-      --primary-yellow: #d19a1a;
-      --hairline-color: #3f4550;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      min-height: 100vh;
-      margin: 0;
-      font-family: var(--font-body);
-      color: var(--color-font-body);
-      background-color: var(--background-color);
-      background-image: url("images/projects/personal/backgound-1.png");
-      background-size: cover;
-      background-position: center;
-      overflow: hidden;
-    }
-
-    .error-page {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 2rem;
-      text-align: center;
-    }
-
-    .error-card {
-      width: min(900px, 100%);
-      padding: clamp(2rem, 5vw, 4rem);
-      background: rgba(242, 230, 217, 0.78);
-      border: 1px solid rgba(63, 69, 80, 0.2);
-      backdrop-filter: blur(8px);
-    }
-
-    .error-kicker {
-      margin-bottom: 1rem;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--primary-yellow);
-    }
-
-    .error-title {
-      font-family: var(--font-heading);
-      font-size: clamp(5rem, 22vw, 14rem);
-      font-weight: 900;
-      line-height: 0.8;
-      letter-spacing: -0.08em;
-      text-transform: uppercase;
-    }
-
-    .error-message {
-      max-width: 620px;
-      margin: 2rem auto 0;
-      font-size: clamp(1.2rem, 3vw, 2rem);
-      font-family: var(--font-heading);
-      font-weight: 600;
-      line-height: 1.15;
-    }
-
-    .error-copy {
-      max-width: 520px;
-      margin: 1rem auto 0;
-      font-size: 1rem;
-      line-height: 1.6;
-      color: rgba(39, 44, 53, 0.78);
-    }
-
-    .logo-wrap {
-      display: flex;
-      justify-content: center;
-      margin: 2.5rem 0 1rem;
-    }
-
-    #preloader-logo {
-      width: min(190px, 45vw);
-      animation: bounceLogo 1.4s ease-in-out infinite;
-    }
-
-    @keyframes bounceLogo {
-      0%, 100% {
-        transform: translateY(0) scale(1);
-      }
-
-      50% {
-        transform: translateY(-18px) scale(1.03);
-      }
-    }
-
-
-    .error-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      margin-top: 2rem;
-    }
-
-    .error-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.85rem 1.3rem;
-      border: 1px solid var(--primary-yellow);
-      background: var(--primary-yellow);
-      color: var(--color-font-body);
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
-    }
-
-    .error-btn:hover {
-      transform: translateY(-3px);
-      background: transparent;
-      color: var(--primary-yellow);
-    }
-
-    .error-link {
-      border-color: rgba(63, 69, 80, 0.3);
-      background: transparent;
-      color: var(--soft-color);
-    }
-
-    .error-link:hover {
-      border-color: var(--primary-yellow);
-      color: var(--primary-yellow);
-    }
-
-    @media (max-width: 600px) {
-      body {
-        overflow: auto;
-      }
-
-      .error-card {
-        padding: 2rem 1.25rem;
-      }
-
-      .error-title {
-        letter-spacing: -0.04em;
-      }
-    }
-  </style>
+<title>Page not found — Gretel Álvarez Tang · Web &amp; UI Designer</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/logo-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&family=Geist:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  body.notfound{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--background-color);color:var(--soft-color);font-family:var(--font-body);overflow-x:hidden}
+  .nf-folio{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;padding:.9rem clamp(1.25rem,5vw,4rem);border-bottom:1px solid var(--hairline-color);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+  .nf-folio a{color:var(--soft-color);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+  .nf-folio a:hover,.nf-folio a:focus-visible{text-decoration:underline;text-decoration-color:var(--primary-yellow);text-decoration-thickness:2px;text-underline-offset:4px}
+  .nf-main{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:1200px;margin:0 auto;padding:clamp(2.5rem,8vw,6rem) clamp(1.25rem,5vw,4rem)}
+  .nf-kicker{margin:0 0 1rem;font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+  .nf-code{margin:0;font-family:var(--font-heading);font-weight:700;font-size:clamp(7rem,30vw,22rem);line-height:.8;letter-spacing:-.06em;color:var(--soft-color)}
+  .nf-rule{border:0;border-top:3px solid var(--soft-color);margin:clamp(1.5rem,4vw,2.5rem) 0 0;max-width:100%}
+  .nf-rule + .nf-rule{border-top-width:1px;margin-top:4px}
+  .nf-title{margin:clamp(1.5rem,4vw,2.5rem) 0 0;font-family:var(--font-heading);font-weight:700;font-size:clamp(1.8rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.02em;max-width:18ch}
+  .nf-title em{font-style:normal;background:var(--background-soft);padding:0 .15em}
+  .nf-copy{margin:1rem 0 0;font-size:1.05rem;line-height:1.6;max-width:48ch}
+  .nf-links{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2rem;max-width:760px}
+  .nf-links a{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:.75rem 0;border-top:1px solid var(--hairline-color);color:var(--soft-color);font-family:var(--font-heading);font-weight:700;font-size:1.25rem;text-decoration:none}
+  .nf-links a span{transition:transform .2s ease}
+  .nf-links a:hover,.nf-links a:focus-visible{border-top-color:var(--primary-yellow);box-shadow:inset 0 3px 0 var(--primary-yellow)}
+  .nf-links a:hover span,.nf-links a:focus-visible span{transform:translateX(4px)}
+  .nf-aside{margin:2.5rem 0 0;font-size:.85rem;letter-spacing:.06em}
+  @media (max-width:640px){.nf-links{grid-template-columns:1fr}.nf-folio .nf-edition{display:none}}
+  @media (prefers-reduced-motion:reduce){.nf-links a span{transition:none}}
+</style>
 </head>
-
-<body>
-  <main class="error-page">
-    <section class="error-card">
-      <p class="error-kicker">Page not found</p>
-
-      <h1 class="error-title">404</h1>
-
-      <h2 class="error-message">
-        wait what?!
-      </h2>
-
-      <p class="error-copy">
-        The link may be broken, unfinished, or moved. You can return home and keep exploring the portfolio.
-      </p>
-
-      <div class="logo-wrap">
-        <img src="images/logo-color.png" alt="Gretel Alvarez Tang logo" id="preloader-logo">
-      </div>
-
-      <div class="error-actions">
-        <a href="index.html" class="error-btn">Go Back Home</a>
-        <a href="projects.html" class="error-btn error-link">View Projects</a>
-      </div>
-    </section>
+<body class="notfound">
+  <header class="nf-folio">
+    <a href="/index.html">&larr; Gretel Álvarez Tang</a>
+    <span class="nf-edition">The Journal · Corrections</span>
+    <span>Error 404</span>
+  </header>
+  <main class="nf-main">
+    <p class="nf-kicker">Page not found · wait what?!</p>
+    <h1 class="nf-code" aria-label="404">404</h1>
+    <hr class="nf-rule"><hr class="nf-rule">
+    <h2 class="nf-title">This page didn&rsquo;t make it to <em>print.</em></h2>
+    <p class="nf-copy">The link may be old or mistyped. Here&rsquo;s where to go instead:</p>
+    <ul class="nf-links">
+      <li><a href="/index.html">Home <span aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="/index.html#agency-work">Work <span aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="/journal.html">The Journal <span aria-hidden="true">&rarr;</span></a></li>
+    </ul>
   </main>
 </body>
 </html>

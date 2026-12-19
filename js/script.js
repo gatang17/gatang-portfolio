@@ -6,15 +6,15 @@
    3.  Navigation (breadcrumbs, section links, sticky header)
    4.  Interactions (typewriter, mosaic buttons, mobile float button)
    5.  Projects — home: case studies section
+   5b. Home — agency work
    6.  Projects — archive page (projects.html)
    7.  Projects — detail page (p_descript.html)
    8.  Projects — init
    9.  Designer notes
    10. Resume
    11. About me
-   12. Testimonials
-   13. Contact form popup
-   14. App init
+   12. Contact form popup
+   13. App init
    ===================================================================== */
 
 
@@ -90,6 +90,7 @@ async function injectSharedLayout() {
     if (footerContainer) {
       footerContainer.innerHTML = footerHtml;
       initMosaicButtons(footerContainer);
+      fitFooterName(footerContainer);
     }
 
     const hMenuContainer = document.getElementById('h_menu-container');
@@ -306,18 +307,9 @@ function createTypeWriter(elementId, texts) {
 }
 
 // ---------- Mosaic buttons ----------
-function getLineColorFromBackground(btn) {
-  let el = btn.parentElement;
-
-  while (el) {
-    const bg = window.getComputedStyle(el).backgroundColor;
-    if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') {
-      return 'var(--background-color)';
-    }
-    el = el.parentElement;
-  }
-
-  return 'var(--background-color)';
+// Mosaic lines always use the brand peach
+function getLineColorFromBackground() {
+  return 'var(--accent-rose)';
 }
 
 function initMosaicButtons(scope = document) {
@@ -411,7 +403,7 @@ function renderCaseStudies(data) {
   const list = document.getElementById('cs-list');
   if (!leadBox || !list) return;
 
-  const featured = data.projects.filter((p) => p.featured === true);
+  const featured = data.projects.filter((p) => p.featured === true && p.group !== 'agency');
   const lead = featured.find((p) => p.lead === true) || featured[0];
   if (!lead) return;
 
@@ -429,17 +421,11 @@ function renderCaseStudies(data) {
       </div>
 
       <div>
-        <span class="cs-client">${escapeHtml([lead.client || lead.title, lead.agency].filter(Boolean).join(' · '))}</span>
-        <h3>${escapeHtml(lead.headline || lead.title)}</h3>
-        <p>${escapeHtml(lead.tagline || truncateText(lead.summary, 220))}</p>
+        <span class="cs-client">${escapeHtml([lead.role || lead.roles?.[0], lead.year].filter(Boolean).join(' · '))}</span>
+        <h3>${escapeHtml(lead.title)}</h3>
+        <p>${escapeHtml(lead.cardLine || truncateText(lead.tagline || lead.summary, 120))}</p>
 
-        <dl class="cs-meta">
-          <div><dt>Role</dt><dd>${escapeHtml(lead.role || lead.roles?.[0] || '')}</dd></div>
-          <div><dt>Scope</dt><dd>${escapeHtml(lead.scope || lead.category || '')}</dd></div>
-          <div><dt>Year</dt><dd>${escapeHtml(lead.year || '')}</dd></div>
-        </dl>
-
-        <span class="cs-link">Read the case study <i class="fa-solid fa-arrow-right-long"></i></span>
+        <span class="cs-link">View project <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></span>
       </div>
     </a>`;
 
@@ -451,12 +437,47 @@ function renderCaseStudies(data) {
           <span class="cs-num">${String(i + 2).padStart(2, '0')}</span>
           <div>
             <h4>${escapeHtml(p.title)}</h4>
-            <p>${escapeHtml(p.tagline || truncateText(p.summary, 90))}</p>
+            <p>${escapeHtml(p.cardLine || truncateText(p.tagline || p.summary, 90))}</p>
           </div>
           <span class="cs-tag">${escapeHtml(p.scope || p.category || '')}</span>
           <i class="fa-solid fa-arrow-right-long cs-arrow" aria-hidden="true"></i>
         </a>
       </li>`)
+    .join('');
+}
+
+
+/* =============================
+   5b. HOME — AGENCY WORK
+   Projects with "group": "agency", sorted by "agencyOrder".
+============================= */
+
+function renderAgencyWork(data) {
+  const grid = document.getElementById('agency-grid');
+  if (!grid) return;
+
+  const agencyProjects = data.projects
+    .filter((p) => p.group === 'agency')
+    .sort((a, b) => (a.agencyOrder ?? 99) - (b.agencyOrder ?? 99));
+
+  grid.innerHTML = agencyProjects
+    .map((p) => {
+      const images = p.images || [];
+      const img = images.find((src) => src.includes('_0d')) || images[0] || 'images/placeholder.png';
+      const meta = [p.role, p.year].filter(Boolean).join(' · ');
+      const line = p.cardLine || truncateText(p.tagline || p.summary, 120);
+
+      return `
+      <a class="aw-card" href="${getProjectUrl(p.id)}" data-aos="fade-up">
+        <div class="aw-card-img${p.coverFrame ? ' is-framed' : ''}">
+          <img src="${escapeHtml(img)}" alt="${escapeHtml(p.title)} preview" loading="lazy" decoding="async">
+        </div>
+        <span class="aw-card-meta">${escapeHtml(meta)}</span>
+        <h3>${escapeHtml(p.title)}</h3>
+        <p>${escapeHtml(line)}</p>
+        <span class="aw-card-link">View project <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></span>
+      </a>`;
+    })
     .join('');
 }
 
@@ -620,19 +641,27 @@ function getProjectChapters(project) {
 // ---------- Gallery ----------
 // Adapts to how many images there are:
 // 1 = full width · 2 = wide + narrow · 3+ = one big + two small
-function createCaseGallery(images, caption) {
+function createCaseGallery(images, caption, layout, captions = []) {
   if (!Array.isArray(images) || !images.length) return '';
 
-  const size = images.length >= 3 ? 'is-3' : `is-${images.length}`;
+  // layout "phones": full phone screens side by side (reusable in any case)
+  const size = layout === 'phones' ? 'is-phones'
+    : images.length >= 3 ? 'is-3' : `is-${images.length}`;
 
+  // Optional "captions": one short line per image, same order as "images"
   return `
     <div class="case-gallery ${size}">
-      ${images.map((img, i) => `
-        <a href="${escapeHtml(img)}" data-fancybox="gallery" data-caption="${escapeHtml(caption)}">
-          <img src="${escapeHtml(img)}" alt="${escapeHtml(caption)} — image ${i + 1}"
-               loading="lazy" decoding="async">
-        </a>
-      `).join('')}
+      ${images.map((img, i) => {
+        const cap = Array.isArray(captions) ? captions[i] : '';
+        return `
+        <figure class="case-shot">
+          <a href="${escapeHtml(img)}" data-fancybox="gallery" data-caption="${escapeHtml(cap || caption)}">
+            <img src="${escapeHtml(img)}" alt="${escapeHtml(cap || `${caption} — image ${i + 1}`)}"
+                 loading="lazy" decoding="async">
+          </a>
+          ${cap ? `<figcaption>${escapeHtml(cap)}</figcaption>` : ''}
+        </figure>`;
+      }).join('')}
     </div>`;
 }
 
@@ -647,7 +676,7 @@ function createCaseIntro(title, section, extraClass = '') {
     </section>
     ${section.images?.length ? `
       <div class="case-intro-media" data-aos="fade-up">
-        ${createCaseGallery(section.images, title)}
+        ${createCaseGallery(section.images, title, section.layout, section.captions)}
       </div>` : ''}`;
 }
 
@@ -679,7 +708,7 @@ function createProjectStory(project) {
 
           ${(chapter.decisions || []).map((decision) => `
             <article class="case-decision" data-aos="fade-up">
-              ${createCaseGallery(decision.images, decision.title)}
+              ${createCaseGallery(decision.images, decision.title, decision.layout, decision.captions)}
               <div class="case-caption">
                 <h3>${escapeHtml(decision.title)}</h3>
                 <p>${escapeHtml(decision.why)}</p>
@@ -691,6 +720,44 @@ function createProjectStory(project) {
 
       ${createCaseIntro('Impact', project.impact, 'case-closing')}
     </div>`;
+}
+
+// ---------- Footer: giant name, edge to edge ----------
+// CSS gives a close size (cqw); this fine-tunes it to the real font,
+// so the name fills the width exactly without overflowing.
+function fitFooterName(root) {
+  const name = root.querySelector('.footer-name');
+  if (!name) return;
+
+  const fit = () => {
+    name.style.fontSize = '';
+    const cs = getComputedStyle(name);
+    const box = name.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const range = document.createRange();
+    range.selectNodeContents(name);
+    const textWidth = range.getBoundingClientRect().width;
+    if (!box || !textWidth) return;
+    name.style.fontSize = `${parseFloat(cs.fontSize) * (box / textWidth) * 0.97}px`;
+  };
+
+  fit();
+  if (document.fonts?.ready) document.fonts.ready.then(fit);
+  window.addEventListener('resize', fit);
+}
+
+// ---------- Client testimonial ----------
+// Lives inside the project as "testimonial": { quote, name, role }.
+// "published": false keeps it hidden until it's approved.
+function createProjectTestimonial(t) {
+  if (!t || t.published === false || !t.quote) return '';
+
+  const caption = [t.name, t.role].filter(Boolean).join(' · ');
+
+  return `
+    <figure class="case-testimonial" data-aos="fade-up">
+      <blockquote>${escapeHtml(t.quote)}</blockquote>
+      ${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ''}
+    </figure>`;
 }
 
 // ---------- Full detail page ----------
@@ -730,6 +797,8 @@ function renderProjectDetail(project) {
 
         ${createProjectStory(project)}
 
+        ${createProjectTestimonial(project.testimonial)}
+
         <div class="project-final-block">
           ${project.technologies?.length ? `
             <div class="meta-block">
@@ -761,6 +830,7 @@ function renderProjectDetail(project) {
 ============================= */
 
 async function initProjects(data) {
+  renderAgencyWork(data);        // index.html
   renderCaseStudies(data);       // index.html
   renderProjectsArchive(data);   // projects.html
 
@@ -796,6 +866,18 @@ async function initProjects(data) {
 /* =============================
    9. DESIGNER NOTES (d_notes.html)
 ============================= */
+
+// One captioned image for the version notes (opens large with Fancybox)
+function notesShot(img) {
+  if (!img?.src) return '';
+  return `
+    <figure class="notes-shot">
+      <a href="${escapeHtml(img.src)}" data-fancybox="notes" data-caption="${escapeHtml(img.caption || '')}">
+        <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.caption || '')}" loading="lazy" decoding="async">
+      </a>
+      ${img.caption ? `<figcaption>${escapeHtml(img.caption)}</figcaption>` : ''}
+    </figure>`;
+}
 
 function initDesignerNotes(data) {
   const tDnote = document.getElementById('t_dnote');
@@ -850,6 +932,24 @@ function initDesignerNotes(data) {
         </div>
       `)
       .join('');
+
+    // Note under the v1 palette + the current (v2) palette, same swatch style
+    if (project.design.colorsNote) {
+      notesColors.innerHTML += `<p class="notes-colors-note">${escapeHtml(project.design.colorsNote)}</p>`;
+    }
+    if (project.design.colorsV2?.length) {
+      notesColors.innerHTML += project.design.colorsV2
+        .map((color) => `
+          <div class="color-row">
+            <span class="color-swatch" style="background:${escapeHtml(color.value)}"></span>
+            <div>
+              <p>${escapeHtml(color.name)}</p>
+              <small>${escapeHtml(color.value)}</small>
+            </div>
+          </div>
+        `)
+        .join('');
+    }
   }
 
   // Intent
@@ -862,6 +962,22 @@ function initDesignerNotes(data) {
     notesDecisions.innerHTML = project.process.decisions
       .map((decision) => `<li>${escapeHtml(decision)}</li>`)
       .join('');
+  }
+
+  // Version notes (newest first): "versions": [{ label, date, paragraphs }]
+  const notesVersions = document.getElementById('notes_versions');
+  if (notesVersions && project.versions?.length) {
+    notesVersions.innerHTML = project.versions.map((v) => `
+      <article class="meta-block" data-aos="fade-up">
+        <h5>${escapeHtml(v.label)}${v.date ? ` · ${escapeHtml(v.date)}` : ''}</h5>
+        ${(v.paragraphs || []).map((t) => `<p>${escapeHtml(t)}</p>`).join('')}
+        ${v.compare?.length ? `
+          ${v.compareTitle ? `<h5 class="mt-4">${escapeHtml(v.compareTitle)}</h5>` : ''}
+          <div class="notes-compare">
+            ${v.compare.map((pair) => pair.map(notesShot).join('')).join('')}
+          </div>` : ''}
+        ${v.extra?.length ? `<div class="notes-extra">${v.extra.map(notesShot).join('')}</div>` : ''}
+      </article>`).join('');
   }
 
   // Links
@@ -1144,71 +1260,7 @@ function initAboutMe(data) {
 
 
 /* =============================
-   12. TESTIMONIALS (index.html)
-============================= */
-
-function initTestimonials(data) {
-  const grid = document.getElementById('testimonials-grid');
-  const section = document.getElementById('kind-words');
-  if (!grid || !section) return;
-
-  const testimonials = data.testimonials ?? [];
-
-  // Si no hay testimonios, ocultamos la sección entera
-  if (testimonials.length === 0) {
-    section.style.display = 'none';
-    return;
-  }
-
-  section.style.display = '';
-
-  grid.innerHTML = testimonials
-    .map((t) => `
-      <article class="testimonial">
-        <div class="testimonial-top">
-          <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
-        </div>
-        ${renderTestimonialQuote(t.quote)}
-        <footer>
-          <strong class="text-xs uppercase">${escapeHtml(t.name)}</strong>
-          <span>${escapeHtml(t.role)}</span>
-        </footer>
-      </article>
-    `)
-    .join('');
-
-  grid.querySelectorAll('.testimonial-toggle').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const quote = btn.closest('.testimonial-quote');
-      const expanded = quote.classList.toggle('is-expanded');
-      btn.textContent = expanded ? 'Read less' : 'Read more';
-      btn.setAttribute('aria-expanded', String(expanded));
-    });
-  });
-}
-
-// Long quotes show the first TESTIMONIAL_LIMIT characters (cut at a word) + "Read more"
-const TESTIMONIAL_LIMIT = 260;
-
-function renderTestimonialQuote(quote = '') {
-  if (quote.length <= TESTIMONIAL_LIMIT) {
-    return `<blockquote class="testimonial-quote">${escapeHtml(quote)}</blockquote>`;
-  }
-
-  const cut = quote.lastIndexOf(' ', TESTIMONIAL_LIMIT);
-  const short = quote.slice(0, cut > 0 ? cut : TESTIMONIAL_LIMIT).replace(/[\s.,;:]+$/, '');
-
-  return `
-    <blockquote class="testimonial-quote">
-      <span class="quote-short">${escapeHtml(short)}…</span>
-      <span class="quote-full">${escapeHtml(quote)}</span>
-      <button type="button" class="testimonial-toggle" aria-expanded="false">Read more</button>
-    </blockquote>`;
-}
-
-
-/* =============================
-   13. CONTACT FORM POPUP (index.html)
+   12. CONTACT FORM POPUP (index.html)
 ============================= */
 
 function initContactForm() {
@@ -1255,7 +1307,7 @@ function initContactForm() {
 
 
 /* =============================
-   14. APP INIT
+   13. APP INIT
 ============================= */
 
 async function initApp() {
@@ -1281,11 +1333,12 @@ async function initApp() {
 
   try {
     const data = await fetchJSON('./data/projects.json');
+    // "published": false hides a project everywhere
+    data.projects = data.projects.filter((p) => p.published !== false);
     await initProjects(data);
     initDesignerNotes(data);
     initResume(data);
     initAboutMe(data);
-    initTestimonials(data);
   } catch (error) {
     console.error('App initialization data error:', error);
   }
@@ -1304,71 +1357,3 @@ console.log(
 console.log(
   "If you're poking around in the console, you probably appreciate good code as much as good design. I'm Gretel — I build sites like this one from scratch, no templates. Let's talk: gretelalvareztang@gmail.com"
 );
-
-
-/* =====================================================================
-   ARCHIVE — features removed from the live site, kept for reference
-   =====================================================================
-
-// ---------- Logo color theme ----------
-// This feature explores how color affects perception and user experience.
-// It was intentionally removed from the final version to keep the interface
-// focused and consistent, but kept here for reference.
-
-function initLogoTheme() {
-  const themeActive = sessionStorage.getItem('theme') === 'brand';
-  document.body.classList.toggle('brand-mode', themeActive);
-
-  const logo = document.getElementById('logo_container');
-  if (!logo) return;
-
-  let active = themeActive;
-
-  logo.addEventListener('click', () => {
-    active = !active;
-    document.body.classList.toggle('brand-mode', active);
-
-    if (active) sessionStorage.setItem('theme', 'brand');
-    else sessionStorage.removeItem('theme');
-  });
-}
-
-if (performance.navigation.type === 1) {
-  sessionStorage.removeItem('theme');
-}
-
-// ---------- Mosaic logo ----------
-function initMosaicLogo() {
-  const logo = document.querySelector('.logo-mosaic');
-  if (!logo || logo.dataset.mosaicLogoInit === 'true') return;
-
-  logo.dataset.mosaicLogoInit = 'true';
-  const lineCount = 120;
-
-  function burstLines() {
-    for (let i = 0; i < lineCount; i += 1) {
-      const line = document.createElement('span');
-      line.classList.add('line');
-
-      const isTop = Math.random() > 0.5;
-      line.classList.add(isTop ? 'top' : 'bottom');
-      line.style.left = `${Math.random() * 100}%`;
-      line.style.background = 'var(--background-soft)';
-
-      logo.appendChild(line);
-
-      setTimeout(() => {
-        if (isTop) line.style.top = '-120%';
-        else line.style.bottom = '-120%';
-        line.style.opacity = '0';
-      }, Math.random() * 80);
-
-      setTimeout(() => line.remove(), 380);
-    }
-  }
-
-  logo.addEventListener('mouseenter', burstLines);
-  logo.addEventListener('mouseleave', burstLines);
-}
-
-   ===================================================================== */

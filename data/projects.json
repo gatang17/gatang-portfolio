@@ -28,13 +28,32 @@
             "name": "Accent",
             "value": "#CBA135"
           }
+        ],
+        "colorsNote": "This was the initial palette. In Version 2 I transitioned to cream #faf4ee, navy #151d3f, gold #cba018 and a soft peach #f8d6c8.",
+        "colorsV2": [
+          {
+            "name": "Cream",
+            "value": "#faf4ee"
+          },
+          {
+            "name": "Navy",
+            "value": "#151d3f"
+          },
+          {
+            "name": "Gold",
+            "value": "#cba018"
+          },
+          {
+            "name": "Soft peach",
+            "value": "#f8d6c8"
+          }
         ]
       },
       "process": {
         "intent": "The project explores how structure, hierarchy, and interaction design can shape user perception. By combining a vertical navigation system with minimal motion and editorial layout principles, the goal was to create an experience that feels both structured and interactive without overwhelming the user.",
         "decisions": [
           "Vertical navigation was used to maintain spatial consistency and reinforce a clear structural hierarchy across sections.",
-          "A muted color palette was selected to reduce cognitive load and allow layout and typography to guide attention.",
+          "A muted color palette was selected to reduce cognitive load and allow layout and typography to guide attention. (Version 1)",
           "Background textures were kept subtle to introduce depth without competing with primary content.",
           "Minimal transitions were applied to keep the focus on content while still providing feedback during interaction.",
           "Interactive elements were introduced selectively to add personality without disrupting usability."
@@ -81,7 +100,66 @@
           "description": "The 404 page extends the visual system into edge cases. Motion and subtle visual changes were used to reduce friction and transform a potential dead-end into a more engaging moment."
         }
       ],
-      "github": "https://github.com/gatang17/gatang-portfolio.git"
+      "github": "https://github.com/gatang17/gatang-portfolio.git",
+      "versions": [
+        {
+          "label": "Version 2",
+          "date": "December 2026",
+          "paragraphs": [
+            "Version 2. I built the first version of this portfolio to graduate. Once that was done, I wanted to show myself differently. It was no longer about school case studies. It was for recruiters, employers and anyone who would look at my work with the more critical eyes of the market. So I rebuilt it with less text, client work first, and case studies that get straight to the point.",
+            "Why a newspaper? I've always loved editorial design. I was inspired by the simplicity of a newspaper and how it organizes a lot of information in just a few pages. Even with everything digital, newspapers are still the choice of many people. One of the sites that inspired me was The New York Times."
+          ],
+          "compareTitle": "Version 1 → Version 2",
+          "compare": [
+            [
+              {
+                "src": "images/notes/v1_hero.jpg",
+                "caption": "Hero — v1: beige background, \"Featured Work\" in the menu"
+              },
+              {
+                "src": "images/notes/v2_hero.jpg",
+                "caption": "Hero — v2: peach sketch background, The Journal in the menu"
+              }
+            ],
+            [
+              {
+                "src": "images/notes/v1_work.jpg",
+                "caption": "Work — v1: case studies first, school and client work together"
+              },
+              {
+                "src": "images/notes/v2_work.jpg",
+                "caption": "Work — v2: client work with Andrew Kung Group comes first"
+              }
+            ],
+            [
+              {
+                "src": "images/notes/v1_contact.jpg",
+                "caption": "Contact — v1: beige form, gold heading"
+              },
+              {
+                "src": "images/notes/v2_contact.jpg",
+                "caption": "Contact — v2: a peach panel, typewriter heading"
+              }
+            ],
+            [
+              {
+                "src": "images/notes/v1_footer.jpg",
+                "caption": "Footer — v1: logo and three columns of links"
+              },
+              {
+                "src": "images/notes/v2_footer.jpg",
+                "caption": "Footer — v2: just the name, edge to edge, and four links"
+              }
+            ]
+          ],
+          "extra": [
+            {
+              "src": "images/notes/v2_paper.jpg",
+              "caption": "The Journal: the portfolio as a newspaper front page"
+            }
+          ]
+        }
+      ]
     }
   ],
   "projects": [
@@ -93,17 +171,20 @@
       "client": "Uncle Boojie's",
       "headline": "Five pages, five ways to make content easier to read",
       "tagline": "I designed five pages for Uncle Boojie's website, each with a different kind of content, from an editorial page and a long blog post to an eleven-chapter document, the Experience page and a cocktail recipe book.",
-      "role": "Web Design Intern",
+      "role": "Web Designer",
       "scope": "Page design · UX · Build",
       "cardStack": "WordPress • Divi • Custom CSS",
       "year": "2026",
       "featured": true,
       "lead": true,
-      "summary": "Website work for Uncle Boojie's, a Kentucky business that offers bourbon tastings, a brunch with Highland cows and a series of signature experiences. Five pages designed in Divi during my internship at Andrew Kung Group, each with its own content and its own design decisions.",
+      "summary": "Website work for Uncle Boojie's, a Kentucky business that offers bourbon tastings, a brunch with Highland cows and a series of signature experiences. I've had the opportunity to work with Andrew Kung Group, which allowed me to take part in several projects; here I designed five pages in Divi, each with its own content and its own design decisions.",
       "description": {
-        "text": "During my internship at Andrew Kung Group, I designed five pages for Uncle Boojie's website. Each one had a different kind of content: an editorial page, a long blog post, a long-form document with eleven chapters, the Experience page and a cocktail recipe book. Each one needed its own answer to the same question: how do I make this content easier to read, follow and act on?",
+        "text": "I've had the opportunity to work with Andrew Kung Group, which allowed me to take part in several projects. For one of them, I designed five pages for Uncle Boojie's website. Each one had a different kind of content: an editorial page, a long blog post, a long-form document with eleven chapters, the Experience page and a cocktail recipe book. Each one needed its own answer to the same question: how do I make this content easier to read, follow and act on?",
         "images": [
-          "images/projects/uncleboojies/ub_0d.png"
+          "images/projects/uncleboojies/ub_0d.jpg"
+        ],
+        "captions": [
+          "Cocktails page hero: recipes to make at home"
         ]
       },
       "impact": {
@@ -133,7 +214,7 @@
         "Recipe cards that open on the photo, with download and share"
       ],
       "images": [
-        "images/projects/uncleboojies/ub_0d.png",
+        "images/projects/uncleboojies/ub_0d.jpg",
         "images/projects/uncleboojies/ub_0m.png"
       ],
       "live": "",
@@ -168,6 +249,9 @@
               "why": "I organized the page like a magazine spread, so a long page reads in visual steps instead of one continuous block.",
               "images": [
                 "images/projects/uncleboojies/ub_c1_1.png"
+              ],
+              "captions": [
+                "The Lifeblood page laid out like a magazine spread"
               ]
             },
             {
@@ -176,6 +260,10 @@
               "images": [
                 "images/projects/uncleboojies/ub_c1_2.png",
                 "images/projects/uncleboojies/ub_c1_3.png"
+              ],
+              "captions": [
+                "Archive photos with captions, each beside its paragraph",
+                "Alternating image and text sections"
               ]
             }
           ],
@@ -191,7 +279,11 @@
               "why": "The federal whiskey tax rose tenfold in three years. An animated chart lets the reader see that jump instead of reading it in a paragraph, and because it's built in HTML/CSS rather than as an image, it scales cleanly on mobile.",
               "images": [
                 "images/projects/uncleboojies/ub_c2_1.png",
-                 "images/projects/uncleboojies/ub_c2_1_2.png"
+                "images/projects/uncleboojies/ub_c2_1_2.png"
+              ],
+              "captions": [
+                "Blood in the Hollers hero with the tax chart",
+                "Federal spirits tax, 1862–1865: a chart built in HTML and CSS"
               ]
             },
             {
@@ -199,6 +291,9 @@
               "why": "Key phrases are pulled out and highlighted, giving readers points to rest and making the main ideas easy to find while scanning.",
               "images": [
                 "images/projects/uncleboojies/ub_c2_2.png"
+              ],
+              "captions": [
+                "Pull-quote headings and a quote band break up the text"
               ]
             }
           ],
@@ -214,6 +309,9 @@
               "why": "The content came as a PDF file with images that needed to be transferred to a web page. I thought about ways to present the information that would keep it easy to read and also interesting.",
               "images": [
                 "images/projects/uncleboojies/ub_c3_0.png"
+              ],
+              "captions": [
+                "Three layout options sketched for the chapter navigation"
               ]
             },
             {
@@ -222,6 +320,10 @@
               "images": [
                 "images/projects/uncleboojies/ub_c3_1.png",
                 "images/projects/uncleboojies/ub_c3_2.png"
+              ],
+              "captions": [
+                "Desktop: a side index, each chapter opens in place",
+                "Phone: an accordion that starts closed; a second tap closes it"
               ]
             },
             {
@@ -231,6 +333,11 @@
                 "images/projects/uncleboojies/ub_c3_3.png",
                 "images/projects/uncleboojies/ub_c3_4.png",
                 "images/projects/uncleboojies/ub_c3_5.png"
+              ],
+              "captions": [
+                "A long text chapter set in two columns",
+                "Chapter VII: Taft's portrait and the date beside the story",
+                "Chapter VI: a highlighted line and a captioned portrait"
               ]
             }
           ],
@@ -247,6 +354,10 @@
               "images": [
                 "images/projects/uncleboojies/ub_c4_start.png",
                 "images/projects/uncleboojies/ub_c4_sketch.png"
+              ],
+              "captions": [
+                "Before: the original Experience page",
+                "The new structure sketched in Excalidraw, desktop and phone"
               ]
             },
             {
@@ -256,6 +367,11 @@
                 "images/projects/uncleboojies/ub_c4_1.png",
                 "images/projects/uncleboojies/ub_c4_2.png",
                 "images/projects/uncleboojies/ub_c4_3.png"
+              ],
+              "captions": [
+                "\"Choose your experience\": the two main tours",
+                "Six Signature Experiences: a grid, a swipe carousel on phone",
+                "Experience card: See details and Request experience"
               ]
             },
             {
@@ -263,6 +379,9 @@
               "why": "The form opens on the same page with the selected experience already written in, so guests don't have to type it or leave the page.",
               "images": [
                 "images/projects/uncleboojies/ub_c4_4.png"
+              ],
+              "captions": [
+                "Flyer lightbox leads to the request form, experience pre-filled"
               ]
             },
             {
@@ -270,6 +389,9 @@
               "why": "I didn't write new copy. The long invitation text was split across the invitation, the Single Barrel card and the closing section, and its strongest line became the closing headline, so the same words are now read instead of skipped.",
               "images": [
                 "images/projects/uncleboojies/ub_c4_5.png"
+              ],
+              "captions": [
+                "The finished page on desktop, tablet and phone"
               ]
             }
           ]
@@ -285,6 +407,10 @@
               "images": [
                 "images/projects/uncleboojies/ub_c5_sketch_1.png",
                 "images/projects/uncleboojies/ub_c5_sketch_2.png"
+              ],
+              "captions": [
+                "Sketch: the story woven between recipe cards",
+                "Sketch: on click, the recipe opens over its photo"
               ]
             },
             {
@@ -293,6 +419,10 @@
               "images": [
                 "images/projects/uncleboojies/ub_c5_1.png",
                 "images/projects/uncleboojies/ub_c5_2.png"
+              ],
+              "captions": [
+                "Recipe grid: fifteen cocktails, each opens on its photo",
+                "A recipe open over its photo: ingredients, tools, steps"
               ]
             },
             {
@@ -300,6 +430,9 @@
               "why": "On mobile, the story is cut short with \"Read more\" so the cocktails show up right away. The name sits above each photo, and the photos switch to a taller format so the full recipe fits inside.",
               "images": [
                 "images/projects/uncleboojies/ub_c5_3.png"
+              ],
+              "captions": [
+                "Phone: the story cut with \"Read more\" so cocktails come first"
               ]
             },
             {
@@ -307,6 +440,9 @@
               "why": "A dropdown opens the chosen recipe in a pop-up, for visitors who already know what they're looking for.",
               "images": [
                 "images/projects/uncleboojies/ub_c5_4.png"
+              ],
+              "captions": [
+                "Find a Cocktail: a dropdown opens any recipe in a pop-up"
               ]
             },
             {
@@ -314,6 +450,9 @@
               "why": "A download button turns the recipe, as it's published on the site, into an image with the logo and the web address, so a saved recipe always matches the website and still says where it came from. A share button sends a direct link that opens the page with that recipe already open.",
               "images": [
                 "images/projects/uncleboojies/ub_c5_5.png"
+              ],
+              "captions": [
+                "Recipe card with Share, Save and Download"
               ]
             },
             {
@@ -321,6 +460,9 @@
               "why": "After the recipes, the page offers the products used in them and an invitation to Shakers & Thieves, for visitors who would rather taste the cocktails than make them.",
               "images": [
                 "images/projects/uncleboojies/ub_c5_6.png"
+              ],
+              "captions": [
+                "Stock Your Bar products and the Shakers & Thieves invitation"
               ]
             }
           ],
@@ -328,8 +470,402 @@
         }
       ],
       "agency": "Andrew Kung Group",
-      "credits": "Brand, site style, content and photography: Uncle Boojie's and Andrew Kung Group. Page design, UX and build within that style: Gretel Alvarez Tang.",
-      "agencyUrl": "https://www.andrewkung.com/"
+      "credits": "Brand, site style, content and photography: Uncle Boojie's and Andrew Kung Group. Page design, UX and build within that style: Gretel Álvarez Tang.",
+      "agencyUrl": "https://www.andrewkung.com/",
+      "group": "agency",
+      "agencyOrder": 4,
+      "cardLine": "Five pages, five ways to make content easier to read.",
+      "testimonial": {
+        "published": false,
+        "quote": "Your contribution to our company and team [has] been nothing less than stellar! Hoping to have many more opportunities to work together!",
+        "name": "Andrew Kung",
+        "role": "President, Andrew Kung Group"
+      }
+    },
+    {
+      "id": "pedestal",
+      "group": "agency",
+      "agencyOrder": 1,
+      "title": "Pedestal",
+      "client": "Pedestal",
+      "agency": "Andrew Kung Group",
+      "agencyUrl": "https://www.andrewkung.com/",
+      "role": "Web & UI Designer · Front-end build",
+      "year": "2026",
+      "category": "WordPress",
+      "cardLine": "Designed and built the launch website for a new creative agency, from the original logo concept to a coded preloader and a custom mobile menu.",
+      "credits": "My part: the logo preloader, page layouts and development. Creative direction and copy: Shelbe Overby. Photography: Andrew Kung Group.",
+      "images": [
+        "images/projects/pedestal/pd_0d.jpg",
+        "images/projects/pedestal/pd_0m.jpg"
+      ],
+      "summary": "Launch website for Pedestal, the new strategy, marketing and creative agency of the Andrew Kung Group team. I built the logo preloader and designed and developed the Home and Work pages.",
+      "live": "https://pedestalagency.com/",
+      "scope": "Preloader · Layout · Development",
+      "roles": [
+        "Logo preloader (CSS / JavaScript)",
+        "Page layout",
+        "Front-end development",
+        "Responsive design"
+      ],
+      "features": [
+        "Logo preloader that lands exactly on the hero logo",
+        "Staggered hero type and GROW / LEAD letter effect",
+        "Home and Work pages adapted for phone, not just stacked",
+        "Custom mobile menu and a contact pop-up that opens from any page"
+      ],
+      "technologies": [
+        "WordPress",
+        "Divi 5",
+        "Custom CSS",
+        "JavaScript",
+        "Excalidraw"
+      ],
+      "description": {
+        "text": "Pedestal is a brand-new agency from the Andrew Kung Group team. It had no website yet. The brief asked for a light, minimal site that feels creative, not corporate, where the photography carries the color and the motion is slow and subtle.",
+        "images": []
+      },
+      "chapters": [
+        {
+          "decisions": [
+            {
+              "title": "Logo preloader built in CSS and JavaScript",
+              "why": "The steps of the pedestal rise, the three lines of the P draw upward and the logo flies into place in the hero. Built in code, so it lands exactly on the hero logo, loads fast and stays sharp on any screen.",
+              "images": [
+                "images/projects/pedestal/pd_preloader.gif"
+              ],
+              "captions": [
+                "Logo preloader: the base rises, the P draws, the mark lands"
+              ]
+            },
+            {
+              "title": "The Home page",
+              "why": "A services marquee, a GROW / LEAD letter effect, the AKG photo gallery and a \"What we do\" block with an accordion for Strategy, Marketing and Creative.",
+              "images": [
+                "images/projects/pedestal/pd_1.jpg",
+                "images/projects/pedestal/pd_2.jpg",
+                "images/projects/pedestal/pd_3.jpg"
+              ],
+              "captions": [
+                "\"We help your brand ___\": the key word changes letter by letter",
+                "AKG gallery layout; falling-columns animation from Shelbe Overby's idea",
+                "\"What we do\": the logo on a blue block, services accordion"
+              ]
+            },
+            {
+              "title": "Designed for phone",
+              "why": "Every section was adapted for phone instead of just stacked: the gallery becomes a compressed collage and a custom off-canvas menu slides in from the right.",
+              "images": [
+                "images/projects/pedestal/pd_m1.jpg",
+                "images/projects/pedestal/pd_m2.jpg",
+                "images/projects/pedestal/pd_m3.jpg"
+              ],
+              "layout": "phones",
+              "captions": [
+                "Phone hero: logo mark, menu icon, wordmark keeps its weight",
+                "The Agency on phone: GROW / LEAD effect in one column",
+                "Custom off-canvas menu: slides in from the right, locks page scroll"
+              ]
+            },
+            {
+              "title": "The Work page",
+              "why": "Past work without long text: the word \"Work\" in giant italic serif, a client index that jumps to each case, asymmetric case layouts and a closing seal that lands on scroll.",
+              "images": [
+                "images/projects/pedestal/pd_6.jpg",
+                "images/projects/pedestal/pd_7.jpg",
+                "images/projects/pedestal/pd_8.jpg"
+              ],
+              "captions": [
+                "Work hero: \"Work\" in giant italic serif, letter by letter",
+                "Case layout: brand name first, a short story, services",
+                "Closing: \"Your brand could be next.\" with an animated seal"
+              ]
+            },
+            {
+              "title": "Contact from anywhere",
+              "why": "A contact section closes the page, and a pop-up form opens from any link on the site without leaving the page.",
+              "images": [
+                "images/projects/pedestal/pd_9.jpg",
+                "images/projects/pedestal/pd_10.jpg"
+              ],
+              "captions": [
+                "Contact section that closes the Home page",
+                "Pop-up form: opens from any page without leaving it"
+              ]
+            }
+          ]
+        }
+      ],
+      "impact": {
+        "text": "The site launched on pedestalagency.com with the Home and Work pages, and a handoff document so the team can maintain it.",
+        "images": []
+      },
+      "stats": [
+        {
+          "value": "2",
+          "label": "Pages built (Home, Work)"
+        },
+        {
+          "value": "5",
+          "label": "Work layout options explored"
+        },
+        {
+          "value": "1",
+          "label": "Handoff document for the team"
+        }
+      ]
+    },
+    {
+      "id": "stoneware",
+      "group": "agency",
+      "agencyOrder": 2,
+      "title": "Stoneware & Co.",
+      "client": "Stoneware & Co.",
+      "agency": "Andrew Kung Group",
+      "agencyUrl": "https://www.andrewkung.com/",
+      "role": "Web Designer",
+      "year": "2026",
+      "category": "WordPress",
+      "cardLine": "Brought a 200-year-old pottery brand's story into a clearer, more editorial site: a new Home, a Heritage timeline and the pages that lead visitors to the store.",
+      "summary": "Brought a 200-year-old pottery brand's story into a clearer, more editorial site: a new Home, a Heritage timeline and the pages that lead visitors to the store.",
+      "credits": "Creative direction and approval: Shelbe Overby, Andrew Kung Group. Copy, photography and products: Stoneware & Co. Page design, UX and build: Gretel Álvarez Tang.",
+      "images": [
+        "images/projects/stoneware/sw_0d.jpg",
+        "images/projects/stoneware/sw_0m.jpg"
+      ],
+      "live": "https://stonewareandco.com/",
+      "scope": "Page design · UX · Build",
+      "roles": [
+        "UI Design",
+        "UX Design",
+        "Responsive Design",
+        "Divi Implementation",
+        "Custom CSS / JavaScript"
+      ],
+      "features": [
+        "Home page that moves from products to story to a visit",
+        "Heritage history split into a tabbed timeline",
+        "Rebuilt header that collapses on scroll, new footer",
+        "Visit Us page with experience cards and a Mapbox map",
+        "Mood-board gallery and a full Contact page"
+      ],
+      "technologies": [
+        "WordPress",
+        "Divi 4",
+        "Theme Builder",
+        "Custom CSS",
+        "JavaScript",
+        "Mapbox",
+        "Excalidraw",
+        "Illustrator"
+      ],
+      "description": {
+        "text": "Stoneware & Co. has made pottery in Louisville since 1815. The goal was to give its website an editorial look that matches the quality of its pottery, starting with the Home page and continuing with the pages that tell its history and invite people to visit the factory store. I designed and built the pages under the agency's creative direction, using only the client's existing text.",
+        "images": []
+      },
+      "chapters": [
+        {
+          "page": "Home",
+          "label": "Home page",
+          "decisions": [
+            {
+              "title": "Where the redesign started",
+              "why": "The original Home page: a hero photo, a product grid, gift banners with the words inside the images, a video, a Heritage banner and \"Respecting the Process.\"",
+              "images": [
+                "images/projects/stoneware/sw_1.jpg"
+              ],
+              "captions": [
+                "Before: the original Home page"
+              ]
+            },
+            {
+              "title": "From products to story to a visit",
+              "why": "I rebuilt the Home page as a sequence: this season's favorites, the brand's history in a split text-and-photo style, Feel Inspired, personalized pieces with video, and an invitation to visit the factory store.",
+              "images": [
+                "images/projects/stoneware/sw_2.jpg",
+                "images/projects/stoneware/sw_3.jpg",
+                "images/projects/stoneware/sw_4.jpg"
+              ],
+              "captions": [
+                "This Season's Favorites carousel with \"See All\"",
+                "\"est. 1815\" heritage block in split text-and-photo style",
+                "Feel Inspired: the pottery shown at home"
+              ]
+            }
+          ]
+        },
+        {
+          "page": "Heritage",
+          "label": "History",
+          "decisions": [
+            {
+              "title": "Two centuries of history, in chapters",
+              "why": "The history was one long block of text. I split it into a tabbed timeline (1778 · 1815 · 1820 · 1861 · 1938 · 1997 · 2007): each chapter shows the year large, a headline and its text, so the story moves forward without a page that feels endless.",
+              "images": [
+                "images/projects/stoneware/sw_5.jpg",
+                "images/projects/stoneware/sw_6.jpg"
+              ],
+              "captions": [
+                "Before: the history as one long block of text",
+                "Tabbed timeline: seven chapters, the year shown large"
+              ]
+            }
+          ]
+        },
+        {
+          "page": "Navigation",
+          "label": "Header, menu and footer",
+          "decisions": [
+            {
+              "title": "A new menu structure",
+              "why": "I rebuilt the header with the logo centered and a new menu below it; on scroll it collapses into a slim bar. On mobile, the long list of links became a clear, grouped menu. The footer got four columns and a cleaner bottom bar.",
+              "images": [
+                "images/projects/stoneware/sw_7.jpg",
+                "images/projects/stoneware/sw_0m.jpg"
+              ],
+              "captions": [
+                "Mobile menu before: Divi's default \"Select Page\" dropdown",
+                "Mobile menu after: registry bar, centered logo, new menu structure"
+              ]
+            }
+          ]
+        },
+        {
+          "page": "Visit Us, Gallery and Contact",
+          "label": "Interior pages",
+          "decisions": [
+            {
+              "title": "An invitation to visit",
+              "why": "Following the section order set by the creative director, I designed the Shop & Experience block, the experience cards and a Mapbox map section, with a setup guide for the team.",
+              "images": [
+                "images/projects/stoneware/sw_8.jpg",
+                "images/projects/stoneware/sw_9.jpg",
+                "images/projects/stoneware/sw_10.jpg"
+              ],
+              "captions": [
+                "Shop & Experience: the factory store at 731 Brent Street",
+                "Experience cards: Paint Your Own and Handprint Memories",
+                "Mapbox map with the Paristown illustration"
+              ]
+            },
+            {
+              "title": "Gallery as a mood board",
+              "why": "The menu already covers product categories, so the gallery became a masonry mood board grouped by pattern, starting with Bachelor Button, the signature pattern.",
+              "images": [
+                "images/projects/stoneware/sw_11.jpg"
+              ],
+              "captions": [
+                "Masonry mood board grouped by pattern, starting with Bachelor Button"
+              ]
+            },
+            {
+              "title": "A contact page, not a leftover section",
+              "why": "An info column (email, phone, store, hours, FAQs) next to a distraction-free form on a clay panel, with underlined fields and a simple anti-spam question.",
+              "images": [
+                "images/projects/stoneware/sw_12.jpg",
+                "images/projects/stoneware/sw_13.jpg"
+              ],
+              "captions": [
+                "Before: the original contact section",
+                "After: info column beside a distraction-free form on clay"
+              ]
+            }
+          ]
+        }
+      ],
+      "impact": {
+        "text": "Five pages designed and built, plus the header and footer. The new Home page is live on stonewareandco.com, and the brand's history now reads as seven chapters in one interactive timeline.",
+        "images": []
+      },
+      "stats": [
+        {
+          "value": "5",
+          "label": "Pages designed and built"
+        },
+        {
+          "value": "7",
+          "label": "History chapters in one timeline"
+        },
+        {
+          "value": "34 h",
+          "label": "To design, build and revise the Home page"
+        }
+      ]
+    },
+    {
+      "id": "tana",
+      "group": "agency",
+      "agencyOrder": 3,
+      "title": "TANA",
+      "client": "TANA",
+      "agency": "Andrew Kung Group",
+      "agencyUrl": "https://www.andrewkung.com/",
+      "role": "Web Designer",
+      "year": "2026",
+      "category": "WordPress",
+      "cardLine": "Turned an embedded booking widget into a page that makes guests want to reserve: one clear action, then the details.",
+      "summary": "Turned an embedded booking widget into a page that makes guests want to reserve: one clear action, then the details.",
+      "images": [
+        "images/projects/tana/tana_0d.jpg",
+        "images/projects/tana/tana_0m.jpg"
+      ],
+      "live": "https://tanalou.com/reserve",
+      "scope": "Page design · Build",
+      "roles": [
+        "UI Design",
+        "UX Design",
+        "Responsive Design",
+        "Divi Implementation"
+      ],
+      "features": [
+        "One clear Reserve button instead of an embedded booking widget",
+        "Full-width food hero and a focused call to action",
+        "Hours, location and private events over the brand pattern"
+      ],
+      "technologies": [
+        "WordPress",
+        "Divi",
+        "OpenTable"
+      ],
+      "description": {
+        "text": "TANA is a Taiwanese New American restaurant in Louisville. I designed and built its Reserve page so booking a table feels inviting: one clear action that makes guests want to reserve, instead of an embedded booking form.",
+        "images": []
+      },
+      "chapters": [
+        {
+          "decisions": [
+            {
+              "title": "One clear action",
+              "why": "The hero says only \"Reserve\" over a full-width food photo. Below it, a cream section with \"Join Us,\" the headline \"Your table is waiting\" and a single button that opens OpenTable. Hours, location and private dining sit over the restaurant's botanical pattern, followed by three food photos. On mobile, the page stacks into one column. Everything was built with Divi modules so the restaurant's team can edit it.",
+              "images": [
+                "images/projects/tana/tana_2.jpg",
+                "images/projects/tana/tana_3.jpg",
+                "images/projects/tana/tana_0m.jpg"
+              ],
+              "captions": [
+                "The live Reserve page: food hero, one action, then details",
+                "\"Your table is waiting\": one button that opens OpenTable",
+                "On phone, the page stacks into a single column"
+              ]
+            }
+          ]
+        }
+      ],
+      "impact": {
+        "text": "The new Reserve page is live on tanalou.com: one clear action instead of an embedded form, from first design to the finished page in about six hours.",
+        "images": []
+      },
+      "stats": [
+        {
+          "value": "1",
+          "label": "Clear action instead of an embedded form"
+        },
+        {
+          "value": "6.3 h",
+          "label": "From first design to the finished page"
+        }
+      ],
+      "credits": "Review: Shelbe Overby, Andrew Kung Group. Photography, pattern and copy: TANA and Andrew Kung Group. Page design and build: Gretel Álvarez Tang."
     },
     {
       "id": "hiraldowoodresin",
@@ -395,10 +931,17 @@
       ],
       "live": "https://hwr.gatangdesigns.io",
       "github": "",
-      "more": "projects.html"
+      "more": "projects.html",
+      "testimonial": {
+        "published": false,
+        "quote": "I started working with Gretel with the idea of creating a website, but I didn't even have a logo. Gretel asked me what idea I had for my logo, and with my idea she made some samples — but she also added her own ideas based on what I was looking for and on her own judgment. After so many examples, I was able to choose a logo much better than my original idea. After the logo, Gretel asked me a series of questions for my website. I gave her only a few details and she was still able to understand me. What's surprising about her, beyond the result, is her willingness to make sure the client is completely satisfied. I would recommend Gretel to anyone, and even more, if I needed services for a logo or a website I would hire her again without any doubt.",
+        "name": "Javier",
+        "role": "Manager / Hiraldo Wood Resin LLC"
+      }
     },
     {
       "id": "inventrack",
+      "published": false,
       "title": "InvenTrack",
       "subtitle": "Web Application",
       "category": "Web Application",
@@ -759,7 +1302,7 @@
     {
       "pageTitle": "Resume",
       "personal": {
-        "name": "GRETEL ALVAREZ TANG",
+        "name": "GRETEL ÁLVAREZ TANG",
         "phone": "(502) 345-8298",
         "email": "gretelalvareztang@gmail.com",
         "website": "https://gatangdesigns.io"
@@ -771,22 +1314,23 @@
           "location": "Louisville, KY",
           "period": "Sep 2026 – Present",
           "responsibilities": [
-            "Designed and built five pages for the Uncle Boojie's Bourbon website in WordPress (Divi), working independently within the site's existing visual style; the firm reviewed and approved the final work.",
-            "Designed a chapter navigation system for an 11-chapter page: a side menu on desktop that becomes an accordion on mobile.",
-            "Restructured the Experience page into a card system with a details lightbox and a request form that fills in the selected experience automatically.",
-            "Explored and documented eight design versions, presenting each one for review before building the final page.",
-            "Worked within the client's rules: existing copy only, minimal JavaScript and page-level CSS that doesn't affect the rest of the site."
+            "Design and build websites for four agency clients in WordPress (Divi 4 and 5): Pedestal, Stoneware & Co., TANA and Uncle Boojie's, under Shelbe Overby's creative direction.",
+            "Pedestal: proposed the logo concept the team adopted, coded the logo preloader in CSS and JavaScript, and designed and built the Home and Work pages and a custom mobile menu.",
+            "Stoneware & Co.: redesigned five pages, including the Home page and a seven-chapter interactive history timeline, plus the header and footer.",
+            "Uncle Boojie's: designed five pages end to end, from page briefs to build, including an 11-chapter navigation system and a recipe page with 15 interactive cards.",
+            "TANA: replaced an embedded booking widget with a Reserve page built around one clear action, from first design to final version in about six hours.",
+            "Wrote handoff documentation and setup guides so the team can maintain the sites."
           ]
         },
         {
-          "title": "Federal Work-Study Student Worker",
+          "title": "Print Lab Assistant (Work-Study)",
           "organization": "Jefferson Community & Technical College Print Lab",
           "location": "Louisville, KY",
           "period": "Oct 2024 – Present",
           "responsibilities": [
-            "Support students and staff with photo printing, mounting and Adobe Creative Suite; troubleshoot software and printing equipment.",
-            "Help plan photoshoot events for the Communication Arts Technology program.",
-            "Designed InvenTrack, an inventory management app for the print lab, built with AI-assisted development."
+            "Designed InvenTrack, an inventory management app for the print lab, built with AI-assisted development.",
+            "Troubleshoot software and printing equipment, and support students and staff with photo printing, mounting and Adobe Creative Suite.",
+            "Help plan photoshoot events for the Communication Arts Technology program."
           ]
         },
         {
@@ -806,7 +1350,8 @@
           "period": "Sep 2011 – Mar 2017",
           "responsibilities": [
             "Managed Oracle databases and SQL systems, maintaining data integrity and system reliability.",
-            "Organized and analyzed institutional data for reporting and supported internal teams with technical troubleshooting."
+            "Organized and analyzed institutional data for reporting and supported internal teams with technical troubleshooting.",
+            "Foundation in data structure and system reliability, now applied to site architecture."
           ]
         }
       ],
@@ -838,14 +1383,6 @@
         "Scholarships based on academic merit",
         "The Jefferson Review Periodical literary-art magazine"
       ]
-    }
-  ],
-  "testimonials": [
-    
-    {
-      "quote": "I started working with Gretel with the idea of creating a website, but I didn't even have a logo. Gretel asked me what idea I had for my logo, and with my idea she made some samples — but she also added her own ideas based on what I was looking for and on her own judgment. After so many examples, I was able to choose a logo much better than my original idea. After the logo, Gretel asked me a series of questions for my website. I gave her only a few details and she was still able to understand me. What's surprising about her, beyond the result, is her willingness to make sure the client is completely satisfied. I would recommend Gretel to anyone, and even more, if I needed services for a logo or a website I would hire her again without any doubt.",
-      "name": "Javier",
-      "role": "Manager / Hiraldo Wood Resin LLC"
     }
   ]
 }

@@ -118,7 +118,7 @@
               },
               {
                 "src": "images/notes/v2_hero.jpg",
-                "caption": "Hero — v2: peach sketch background, The Journal in the menu"
+                "caption": "Hero — v2: peach sketch background, Journal in the menu"
               }
             ],
             [
@@ -155,7 +155,7 @@
           "extra": [
             {
               "src": "images/notes/v2_paper.jpg",
-              "caption": "The Journal: the portfolio as a newspaper front page"
+              "caption": "A Designer's Journal: the portfolio as a newspaper front page"
             }
           ]
         }
@@ -171,7 +171,7 @@
       "client": "Uncle Boojie's",
       "headline": "Five pages, five ways to make content easier to read",
       "tagline": "I designed five pages for Uncle Boojie's website, each with a different kind of content, from an editorial page and a long blog post to an eleven-chapter document, the Experience page and a cocktail recipe book.",
-      "role": "Web Designer",
+      "role": "Five pages · Design & build",
       "scope": "Page design · UX · Build",
       "cardStack": "WordPress • Divi • Custom CSS",
       "year": "2026",
@@ -480,6 +480,79 @@
         "quote": "Your contribution to our company and team [has] been nothing less than stellar! Hoping to have many more opportunities to work together!",
         "name": "Andrew Kung",
         "role": "President, Andrew Kung Group"
+      },
+      "story": {
+        "hash": "uncle-boojies",
+        "aliases": [
+          "uncleboojies-experience"
+        ],
+        "when": "2026-09-30",
+        "date": "October 2026",
+        "page": "Experience page",
+        "title": "Eight experiences, one page to choose from",
+        "line": "Making eight offers easy to compare and book.",
+        "blurb": "Uncle Boojie's is a Kentucky bourbon distillery. My task was to restructure its Experience page, working inside the existing site, with the client's own text and the site's style.",
+        "sections": [
+          {
+            "label": "What I noticed",
+            "text": [
+              "The team asked me to restructure the page so search engines and analytics could read its content. The Signature Experiences were shown only as images: their names and details lived inside flyers, so search engines couldn't find them.",
+              "The page also had eight offers, each with its own price, details and way to book: the Single Barrel Sensory Tour on FareHarbor, the Back Porch Brunch on OpenTable, and six Signature Experiences requested by email. They were hard to compare at a glance, and most visitors arrive ready to choose and book, often on their phone."
+            ],
+            "image": {
+              "src": "images/projects/uncleboojies/ub_c4_start_top.jpg",
+              "alt": "The original Uncle Boojie's Experience page",
+              "caption": "Before: the original Experience page."
+            }
+          },
+          {
+            "label": "What I asked myself",
+            "text": [
+              "Before building, I sketched the page in Excalidraw and wrote my questions next to the wireframe. Can the long paragraph be separated? Do all the Signature Experiences need to be shown at once, or can they open in a lightbox?",
+              "The page has two groups: experiences booked online and experiences requested by email. Is one of them the main priority? Can a short line under each title explain the difference? The mockups were reviewed before the build."
+            ],
+            "image": {
+              "src": "images/projects/uncleboojies/ub_c4_sketch_notes.jpg",
+              "alt": "Excalidraw wireframe of the Experience page with handwritten questions",
+              "caption": "My wireframe in Excalidraw, with the questions I wrote beside it."
+            }
+          },
+          {
+            "label": "What I proposed",
+            "text": [
+              "Every experience is now real text on the page: its name and details are written in HTML, so search engines can find and index them. The flyers are still there, one click away.",
+              "A two-level card system: the experiences booked online first, then the six Signature Experiences in a grid that becomes a swipe carousel on the phone.",
+              "Each card has See details, which opens the experience's flyer in a lightbox, and Request experience, which opens a form on the same page with the experience already filled in. I didn't write new copy: the original text was reorganized so it could be read."
+            ],
+            "image": {
+              "src": "images/projects/uncleboojies/ub_c4_4.png",
+              "alt": "Experience flyer in a lightbox and the request form, pre-filled",
+              "caption": "The flyer lightbox leads to the request form, with the experience already filled in."
+            }
+          }
+        ],
+        "also": [
+          {
+            "title": "Blood in the Hollers",
+            "text": "A long history post broken into readable parts, with a bar chart of the 1860s spirits tax built in HTML and CSS."
+          },
+          {
+            "title": "Why Do You Keep Calling My Whisky Bourbon?",
+            "text": "Eleven chapters with a side index on desktop and an accordion on the phone, so readers always know where they are."
+          },
+          {
+            "title": "The Lifeblood of an Isolated Community",
+            "text": "A long story laid out like a magazine, with each archive photo captioned and placed beside its paragraph."
+          },
+          {
+            "title": "Cocktails",
+            "text": "Recipes moved from images to text. I proposed several layout options, and the team chose one: the story on top, the recipes below."
+          }
+        ]
+      },
+      "journal": {
+        "label": "Read the full story in A Designer's Journal →",
+        "href": "journal.html#uncle-boojies"
       }
     },
     {
@@ -490,7 +563,7 @@
       "client": "Pedestal",
       "agency": "Andrew Kung Group",
       "agencyUrl": "https://www.andrewkung.com/",
-      "role": "Web & UI Designer · Front-end build",
+      "role": "Preloader, layouts & build",
       "year": "2026",
       "category": "WordPress",
       "cardLine": "Designed and built the launch website for a new creative agency, from the original logo concept to a coded preloader and a custom mobile menu.",
@@ -613,7 +686,103 @@
           "value": "1",
           "label": "Handoff document for the team"
         }
-      ]
+      ],
+      "story": {
+        "hash": "pedestal",
+        "aliases": [],
+        "when": "2026-11-01",
+        "date": "November 2026",
+        "page": "Logo and website",
+        "title": "Before the website, a mark",
+        "line": "Starting a new agency's website by drawing its logo.",
+        "blurb": "Pedestal is a new agency from the Andrew Kung Group team, and it had no website yet. The team talked about it from the start, and they explained it the way they explain everything: by how it should feel.",
+        "sections": [
+          {
+            "label": "What I noticed",
+            "text": [
+              "They talk a lot about feeling, aesthetics and taste. I noticed they liked a Swiss, editorial layout, and the creative director was putting together a mood board of how the site could look. The team was still exploring ideas and hadn't settled on a direction yet. I worked from the mood board, proposing changes along the way.",
+              "But there was no brand identity yet, and without one I didn't know how to steer the whole site. So I started with a logo."
+            ],
+            "image": {
+              "src": "images/projects/pedestal/pd_logo_concept.jpg",
+              "alt": "Three vertical lines labeled Strategy, Marketing and Creative",
+              "caption": "My starting point: one line for each service."
+            }
+          },
+          {
+            "label": "What I proposed",
+            "text": [
+              "A pedestal is usually a static block of stone. I wanted the opposite: something transitional, about growth. I drew three lines for the three services, Strategy, Marketing and Creative, and made them rise into a \"P\" standing on a stepped base, the pedestal where brands are lifted up.",
+              "I made several versions, in outline and solid, with different weights and bases. The creative director took the idea into account, made her corrections, and that is how the final logo came out."
+            ],
+            "image": {
+              "src": "images/projects/pedestal/pd_logo_explorations.jpg",
+              "alt": "Logo explorations: a P made of three lines, alone and on a stepped pedestal",
+              "caption": "My explorations: the three lines alone, then on a stepped pedestal."
+            }
+          },
+          {
+            "label": "The final mark",
+            "text": [
+              "Three lines, one P, a stepped base. This is the logo Pedestal uses today."
+            ],
+            "image": {
+              "src": "images/projects/pedestal/pd_logo_final.jpg",
+              "alt": "The final Pedestal logo: the P mark on a stepped base next to the Pedestal wordmark, in navy",
+              "caption": "The final mark, refined by the creative director."
+            }
+          },
+          {
+            "label": "Working with the colors",
+            "text": [
+              "The mood board had many colors, and the team said they liked all of them. Instead of narrowing it down to my own taste, I took it as a given: this is what they gave me, and my job is to make it look good.",
+              "You don't tell a client something doesn't work unless you've tried it every way and it really doesn't. For the footer, I chose green to give the ending a fresher tone. The blue is beautiful and trustworthy, but at some point it gets boring. The red felt too aggressive, and white too predictable. That left the green: a warm green that contrasts with the blue and white that come before it."
+            ],
+            "image": {
+              "src": "images/projects/pedestal/pd_footer.jpg",
+              "alt": "Pedestal footer: a giant blue wordmark on light green",
+              "caption": "The footer in warm green with the blue wordmark. Final mark refined by the creative director."
+            }
+          },
+          {
+            "label": "Making it move",
+            "text": [
+              "The creative director asked for an opening animation. Since the logo would stay on the Home, I made it rise, form the P and settle into its place in the hero. A video would have been hard to control: it could land in the right spot on one screen, but not on every screen size. So I split the SVG into layers and animated it with HTML, CSS and JavaScript, so the logo lands in the same place on any screen."
+            ],
+            "image": {
+              "src": "images/projects/pedestal/pd_preloader.gif",
+              "alt": "Logo preloader animation: the base rises, the P draws and the mark lands in the hero",
+              "caption": "The preloader: built in code so the logo lands in the same place on any screen."
+            }
+          }
+        ],
+        "also": [
+          {
+            "title": "Home hero",
+            "text": "The giant word \"Pedestal\" appears letter by letter in steps, echoing the logo's base."
+          },
+          {
+            "title": "Work page",
+            "text": "I proposed five directions: case studies side by side, a magazine, a browse grid, one screen per brand, and cinematic chapters."
+          },
+          {
+            "title": "Services",
+            "text": "A wireframe with design notes: the three words stand like the three lines of the P, on the pedestal from the logo."
+          },
+          {
+            "title": "Mobile menu and contact",
+            "text": "A custom menu that slides in from the right, and a contact pop-up that opens from any page."
+          },
+          {
+            "title": "Typography",
+            "text": "I proposed Urbanist, which stayed for the logo and the site. I paired it with Instrument Serif, a serif for contrast, and with Archivo, condensed and extra bold, for the giant uppercase words whose letters flip."
+          }
+        ]
+      },
+      "journal": {
+        "label": "Read the full story in A Designer's Journal →",
+        "href": "journal.html#pedestal"
+      }
     },
     {
       "id": "stoneware",
@@ -623,7 +792,8 @@
       "client": "Stoneware & Co.",
       "agency": "Andrew Kung Group",
       "agencyUrl": "https://www.andrewkung.com/",
-      "role": "Web Designer",
+      "role": "Five pages, header & footer · Design & build",
+      "cardRole": "Five pages, header & footer",
       "year": "2026",
       "category": "WordPress",
       "cardLine": "Brought a 200-year-old pottery brand's story into a clearer, more editorial site: a new Home, a Heritage timeline and the pages that lead visitors to the store.",
@@ -790,7 +960,69 @@
           "value": "34 h",
           "label": "To design, build and revise the Home page"
         }
-      ]
+      ],
+      "story": {
+        "hash": "stoneware",
+        "aliases": [],
+        "when": "2026-10-23",
+        "date": "October 2026",
+        "page": "Heritage page",
+        "title": "Two centuries, seven chapters, one screen",
+        "line": "Turning a long history into a timeline you can read on a phone.",
+        "blurb": "Stoneware & Co. has made pottery in Louisville since 1815, and its Heritage page tells that whole story. I wanted the site to feel like the studio: unhurried and calm, like pottery being made.",
+        "sections": [
+          {
+            "label": "What I noticed",
+            "text": [
+              "The history was one long block of text. It wasn't uninteresting, but on a phone it was far too long: two centuries of dates and names, one paragraph after another, and it was easy to lose your place.",
+              "In my sketch I put the page as it was next to a proposal: keep the hero and \"Respecting the Process,\" and turn the history into chapters."
+            ],
+            "image": {
+              "src": "images/projects/stoneware/sw_heritage_sketch.jpg",
+              "alt": "Excalidraw sketch: the Heritage page as it was, next to the proposal with the history in chapters",
+              "caption": "My sketch in Excalidraw: the page as it was, and the proposal with the history in chapters."
+            }
+          },
+          {
+            "label": "What I proposed",
+            "text": [
+              "A timeline built with tabs. I changed how the tabs looked until they read as a timeline: the years in a row, 1778, 1815, 1820, 1861, 1938, 1997 and 2007, and one chapter open at a time.",
+              "Each chapter shows the year large, a headline and its text. The story moves forward one step at a time, and on a phone it no longer feels endless."
+            ],
+            "image": {
+              "src": "images/projects/stoneware/sw_6.jpg",
+              "alt": "The Heritage timeline with the 1815 chapter open",
+              "caption": "The Heritage timeline: seven chapters, the year shown large."
+            }
+          }
+        ],
+        "also": [
+          {
+            "title": "Gallery",
+            "text": "The creative director wanted visitors to see the collections without going to the shop, grouped by theme. A banner introduces each theme, with a masonry gallery below. It stays geometric but slightly off-balance, the same variety she used on the Home, alternating image and text sides."
+          },
+          {
+            "title": "Home",
+            "text": "Designed by the creative director; I built it."
+          },
+          {
+            "title": "Visit Us",
+            "text": "Built in the section order the creative director set: the factory store, experience cards and a Mapbox map, with a setup guide for the team."
+          },
+          {
+            "title": "Contact",
+            "text": "An info column next to a simple form, in place of the original contact section."
+          },
+          {
+            "title": "Header, menu and footer",
+            "text": "Rebuilt, with a header that collapses on scroll and a clearer menu on the phone."
+          }
+        ]
+      },
+      "journal": {
+        "label": "Read the full story in A Designer's Journal →",
+        "href": "journal.html#stoneware"
+      }
     },
     {
       "id": "tana",
@@ -800,7 +1032,7 @@
       "client": "TANA",
       "agency": "Andrew Kung Group",
       "agencyUrl": "https://www.andrewkung.com/",
-      "role": "Web Designer",
+      "role": "Reserve page · Design & build",
       "year": "2026",
       "category": "WordPress",
       "cardLine": "Turned an embedded booking widget into a page that makes guests want to reserve: one clear action, then the details.",
@@ -820,7 +1052,7 @@
       "features": [
         "One clear Reserve button instead of an embedded booking widget",
         "Full-width food hero and a focused call to action",
-        "Hours, location and private events over the brand pattern"
+        "Hours, location and private events, so the page is useful, not just a redirect"
       ],
       "technologies": [
         "WordPress",
@@ -828,23 +1060,27 @@
         "OpenTable"
       ],
       "description": {
-        "text": "TANA is a Taiwanese New American restaurant in Louisville. I designed and built its Reserve page so booking a table feels inviting: one clear action that makes guests want to reserve, instead of an embedded booking form.",
+        "text": "TANA's website already had a clear direction: bring the feeling of the restaurant onto the screen. Its Reserve page, though, relied on an embedded OpenTable widget that couldn't be styled to match, and it sent guests to OpenTable anyway. Working within the team's guidelines, I designed a Reserve page that welcomes guests, answers their practical questions, and tells them clearly that booking opens on OpenTable.",
         "images": []
+      },
+      "journal": {
+        "label": "Read the full story in A Designer's Journal →",
+        "href": "journal.html#tana"
       },
       "chapters": [
         {
           "decisions": [
             {
               "title": "One clear action",
-              "why": "The hero says only \"Reserve\" over a full-width food photo. Below it, a cream section with \"Join Us,\" the headline \"Your table is waiting\" and a single button that opens OpenTable. Hours, location and private dining sit over the restaurant's botanical pattern, followed by three food photos. On mobile, the page stacks into one column. Everything was built with Divi modules so the restaurant's team can edit it.",
+              "why": "The hero says only \"Reserve\" over a full-width food photo. Below it, a cream section with \"Join Us,\" the headline \"Your table is waiting\" and a single button, with a short note that booking opens on OpenTable. Hours, location and private dining sit over a soft pattern I drew from TANA's logo, followed by three food photos. On mobile, the page stacks into one column. Everything was built with Divi modules so the restaurant's team can edit it.",
               "images": [
                 "images/projects/tana/tana_2.jpg",
                 "images/projects/tana/tana_3.jpg",
                 "images/projects/tana/tana_0m.jpg"
               ],
               "captions": [
-                "The live Reserve page: food hero, one action, then details",
-                "\"Your table is waiting\": one button that opens OpenTable",
+                "The live Reserve page: food photos, a warm welcome, then the details",
+                "\"Your table is waiting,\" with a note that booking opens on OpenTable",
                 "On phone, the page stacks into a single column"
               ]
             }
@@ -865,7 +1101,45 @@
           "label": "From first design to the finished page"
         }
       ],
-      "credits": "Review: Shelbe Overby, Andrew Kung Group. Photography, pattern and copy: TANA and Andrew Kung Group. Page design and build: Gretel Álvarez Tang."
+      "credits": "Brand, website and photography: TANA and Andrew Kung Group. Review: Shelbe Overby. Reserve page design, logo pattern and build: Gretel Álvarez Tang.",
+      "story": {
+        "hash": "tana",
+        "aliases": [
+          "tana-reserve"
+        ],
+        "when": "2026-10-05",
+        "date": "October 2026",
+        "page": "Reserve page",
+        "title": "One button, and everything around it",
+        "line": "Replacing an embedded booking widget with one clear button.",
+        "blurb": "TANA is a Taiwanese New American restaurant in Louisville. Its website was already live, and the team behind it had made a clear choice: bring the feeling of the restaurant onto the screen. My task was to design the Reserve page within those guidelines.",
+        "sections": [
+          {
+            "label": "What I noticed",
+            "text": [
+              "To me, the space felt a little industrial, but warm and calm: raw brick and black steel, warm wood, green banquettes, blue-and-white vases and plates. I worked with the colors they had already drawn from it: brick red, green, blue and plenty of white.",
+              "The team shared the problems with me. The page had an embedded OpenTable widget that couldn't be styled: it loads OpenTable's own design, with its tomato red, so it never matched the site or felt at the level of the restaurant. Changing it would have taken a lot of fragile code that could break in other browsers. And after choosing a date and the number of guests, it opened OpenTable in a new page anyway."
+            ],
+            "image": {
+              "src": "images/projects/tana/tana_before_widget.jpg",
+              "alt": "The previous Reserve page with the embedded OpenTable widget",
+              "caption": "Before: the Reserve page with the embedded OpenTable widget, which keeps OpenTable's own style."
+            }
+          },
+          {
+            "label": "What I proposed",
+            "text": [
+              "So I asked myself: if guests end up on OpenTable anyway, why not take them there clearly? I designed a Reserve page with one button that tells guests, before they leave, that booking opens on OpenTable, while keeping the TANA feeling: a warm \"Your table is waiting,\" food photos to wake up the appetite, and a soft pattern drawn from the logo as wallpaper.",
+              "Since guests were already there, the page also answers the practical questions: hours, location, and who to contact for private dining and events. A reservation page is easy to overlook, but it's one of the pages people actually use: most people would rather click a button and know their table will be ready."
+            ],
+            "image": {
+              "src": "images/projects/tana/tana_after_full.jpg",
+              "alt": "The finished Reserve page: Your table is waiting, then hours, location and private events over the logo pattern",
+              "caption": "After: the finished Reserve page, with practical info and the logo pattern as wallpaper."
+            }
+          }
+        ]
+      }
     },
     {
       "id": "hiraldowoodresin",
@@ -1314,7 +1588,7 @@
           "location": "Louisville, KY",
           "period": "Sep 2026 – Present",
           "responsibilities": [
-            "Design and build websites for four agency clients in WordPress (Divi 4 and 5): Pedestal, Stoneware & Co., TANA and Uncle Boojie's, under Shelbe Overby's creative direction.",
+            "Design and build pages and site sections for four agency clients in WordPress (Divi 4 and 5): Pedestal, Stoneware & Co., TANA and Uncle Boojie's, under Shelbe Overby's creative direction.",
             "Pedestal: proposed the logo concept the team adopted, coded the logo preloader in CSS and JavaScript, and designed and built the Home and Work pages and a custom mobile menu.",
             "Stoneware & Co.: redesigned five pages, including the Home page and a seven-chapter interactive history timeline, plus the header and footer.",
             "Uncle Boojie's: designed five pages end to end, from page briefs to build, including an 11-chapter navigation system and a recipe page with 15 interactive cards.",

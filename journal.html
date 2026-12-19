@@ -23,11 +23,11 @@
     gtag('config', 'G-BYEHMP81Y0');
   })();
 </script>
-<title>The Journal — Gretel Álvarez Tang</title>
-<meta name="description" content="The Journal: the personal edition of Gretel Álvarez Tang, Web &amp; UI designer in Louisville, Kentucky. About, designer notes and an index of case studies.">
+<title>A Designer's Journal — Gretel Álvarez Tang</title>
+<meta name="description" content="A Designer's Journal: the personal edition of Gretel Álvarez Tang, Web &amp; UI designer in Louisville, Kentucky. About, designer notes and an index of case studies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&family=Geist:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Geist:wght@400;500;600&family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 /* THE PAPER — personal edition. Swiss editorial: strict 12-column grid,
    big grotesque type, thin rules only where a newspaper needs them. */
@@ -63,9 +63,12 @@ a:hover{text-decoration-color:var(--gold)}
 .home-link{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-weight:500}
 .home-link:hover,.home-link:focus-visible{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--gold);text-underline-offset:4px}
 .masthead{padding:8px 0 24px;align-items:end;row-gap:16px}
-.masthead h1{grid-column:1 / span 9;margin:0;font-family:var(--grot);font-weight:700;font-size:clamp(72px,13vw,196px);line-height:.82;letter-spacing:-.055em}
+.masthead h1{grid-column:1 / span 9;margin:0;font-family:var(--grot);font-weight:700;font-size:clamp(44px,6.4vw,96px);line-height:.9;letter-spacing:-.045em}
 .masthead h1 a{color:inherit;text-decoration:none}
 .masthead .sub a{text-decoration-thickness:2px;text-decoration-color:var(--gold)}
+.eds-note{padding:18px 0;align-items:baseline}
+.eds-note .kick{grid-column:1 / span 3}
+.eds-note p{grid-column:4 / span 6;margin:0;font-size:16px;line-height:1.55;max-width:62ch}
 .masthead .sub{grid-column:10 / span 3;margin:0;font-family:var(--grot);font-size:20px;line-height:1.2;font-weight:600}
 .sections{display:flex;flex-wrap:wrap;gap:0 28px;padding:4px 0}
 .sections a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
@@ -101,7 +104,16 @@ a:hover{text-decoration-color:var(--gold)}
 .brings li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--ink);font-size:15px;line-height:1.5}
 
 /* Classifieds: availability + contact, sticky on desktop */
-.classifieds{grid-column:9 / span 4;position:sticky;top:24px;background:var(--peach);padding:24px;display:flex;flex-direction:column;gap:14px}
+.rail{grid-column:9 / span 4;position:sticky;top:24px;align-self:start;display:flex;flex-direction:column;gap:20px;min-width:0}
+.toc{border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 0 6px}
+.toc ol{list-style:none;margin:8px 0 0;padding:0}
+.toc li + li{border-top:1px solid color-mix(in srgb, var(--ink) 20%, transparent)}
+.toc a{display:flex;gap:12px;align-items:baseline;min-height:44px;padding:8px 0;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
+.toc a:hover b,.toc a:focus-visible b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+.toc .n{font-family:var(--mono);font-size:12px;min-width:20px}
+.toc b{display:block;font-family:var(--grot);font-size:16px;font-weight:700}
+#about,#notes,#stories,#contact{scroll-margin-top:24px}
+.classifieds{background:var(--peach);padding:24px;display:flex;flex-direction:column;gap:14px}
 .classifieds h2{margin:0;font-family:var(--grot);font-size:34px;line-height:1;font-weight:700;letter-spacing:-.03em}
 .classifieds p{margin:0;font-size:15px;line-height:1.5}
 .classifieds .status{display:flex;align-items:center;gap:8px}
@@ -112,7 +124,7 @@ a:hover{text-decoration-color:var(--gold)}
 
 /* 3. Designer Notes */
 .notes{padding-top:56px}
-.notes .sec-head,.work .sec-head{grid-column:1 / -1}
+.notes .sec-head{grid-column:1 / -1}
 .entry{grid-column:span 4;min-width:0}
 .entry h3{margin:6px 0 10px;font-family:var(--grot);font-size:28px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
 .entry p{margin:0 0 12px;font-size:16px}
@@ -126,23 +138,53 @@ a:hover{text-decoration-color:var(--gold)}
 .compare figcaption{margin-top:8px;font-size:13px;line-height:1.4}
 
 /* 4. Secondary story (AKG) + back issues */
-.work{padding-top:56px;row-gap:24px;align-items:start}
-.second{grid-column:1 / span 7;min-width:0}
-.second h3{margin:6px 0 12px;font-family:var(--grot);font-size:clamp(32px,3.2vw,48px);line-height:.98;font-weight:700;letter-spacing:-.035em}
-.second img{width:100%;aspect-ratio:16 / 10;object-fit:cover;background:var(--peach)}
-.second figure{margin:0 0 16px}
-.second figcaption{margin-top:8px;font-size:14px;color:var(--ink-2)}
-.second .copy2{columns:2;column-gap:var(--gutter);column-rule:1px solid var(--ink);font-size:16px}
-.second .copy2 p{margin:0 0 12px}
-.index{grid-column:9 / span 4;min-width:0}
-.index ol{list-style:none;margin:10px 0 0;padding:0;border-bottom:1px solid var(--ink)}
-.index li{border-top:1px solid var(--ink)}
-.index a{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:baseline;padding:12px 0;text-decoration:none;min-height:44px}
-.index a:hover .t{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px}
-.index .n{font-family:var(--mono);font-size:12px}
-.index .t{font-family:var(--grot);font-weight:700;font-size:19px;line-height:1.15}
-.index .m{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-top:2px}
-.index .p{font-family:var(--mono);font-size:12px}
+.stories{padding-top:56px}
+.stories .sec-head{grid-column:1 / -1}
+.story{grid-column:1 / span 8;min-width:0;scroll-margin-top:24px}
+.story h3{margin:6px 0 16px;font-family:var(--grot);font-size:clamp(32px,3.2vw,48px);line-height:.98;font-weight:700;letter-spacing:-.035em}
+.story figure{margin:0 0 20px}
+.story img{width:100%;aspect-ratio:16 / 9;object-fit:cover;background:var(--peach)}
+.story figcaption{margin-top:8px;font-size:14px;color:var(--ink-2)}
+.story-body h4{margin:22px 0 6px}
+.story-body p{margin:0 0 12px;font-size:17px;max-width:68ch}
+.before-after{display:grid;grid-template-columns:1fr;gap:16px;margin:16px 0 8px}
+.before-after figure{margin:0}
+.before-after img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border:1px solid color-mix(in srgb, var(--ink) 15%, transparent)}
+.story-link{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+/* Reusable story layout (zigzag): title box, then text + image, then image + text */
+.stories-list{display:contents}
+.stories-intro{grid-column:1 / span 8;columns:2;column-gap:var(--gutter);column-rule:1px solid var(--ink);font-size:16px;margin-bottom:8px}
+.stories-intro p{margin:0 0 12px}
+.story-index{grid-column:1 / -1;margin-bottom:24px}
+.story-index ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));column-gap:var(--gutter);border-bottom:1px solid var(--ink)}
+.story-index a{display:block;height:100%;padding:12px 12px 16px;border-top:1px solid var(--ink);color:var(--ink);text-decoration:none;min-height:44px;transition:background-color .2s}
+.story-index a:hover{background:color-mix(in srgb, var(--peach) 30%, var(--paper))}
+.story-index a:hover .h{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.story-index a[aria-current="true"]{border-top:4px solid var(--rose);padding-top:9px;background:color-mix(in srgb, var(--peach) 60%, var(--paper))}
+.story-index .d{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.eb-date{font-weight:300}
+.eb-name{font-weight:700;letter-spacing:.12em;color:var(--ink);white-space:nowrap}
+.story-index .h{display:block;margin-top:6px;font-family:var(--grot);font-weight:800;font-size:20px;line-height:1.15;letter-spacing:-.01em}
+.story-index .l{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.story-zigzag[hidden]{display:none}
+.story-zigzag{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--gutter) * 1.5);row-gap:56px;align-items:start}
+.zz-head{grid-column:1;grid-row:1}
+.zz-head h3{margin-bottom:14px}
+.zz-blurb{margin:0;font-size:19px;line-height:1.5;max-width:52ch}
+.zz-l{grid-column:1}.zz-r{grid-column:2}
+.zz-text{border-top:1px solid var(--ink);padding-top:12px}
+.zz-text h4{margin:0 0 12px}
+.zz-text p{margin:0 0 14px;font-size:17px;line-height:1.6;max-width:60ch}
+.story-zigzag .zz-fig{margin:0;border-top:1px solid var(--ink);padding-top:12px}
+.story-zigzag .zz-fig img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border:1px solid color-mix(in srgb, var(--ink) 15%, transparent)}
+.zz-link{grid-column:1 / -1;margin:0}
+.zz-also{grid-column:1 / -1;border-top:1px solid var(--ink);padding-top:12px}
+.zz-also h4{margin:0 0 8px}
+.zz-also ul{list-style:none;margin:0;padding:0}
+.zz-also li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:calc(var(--gutter) * 1.5);padding:12px 0;border-bottom:1px solid color-mix(in srgb, var(--ink) 15%, transparent)}
+.zz-also b{font-family:var(--grot);font-size:17px;line-height:1.3}
+.zz-also span{font-size:16px;line-height:1.55}
+.zz-credit{grid-column:1 / -1;margin:-24px 0 0;font-size:15px;font-style:italic;color:var(--ink-2)}
 
 /* 5. Footer */
 .foot{margin-top:64px;padding-top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px}
@@ -151,13 +193,25 @@ a:hover{text-decoration-color:var(--gold)}
 /* Phone: one column, classifieds right after the front page article */
 @media (max-width:900px){
   :root{--side:18px;--gutter:20px}
+  .stories-intro{columns:1}
+  .story-index ol{grid-template-columns:1fr}
+  .story-index a{padding:10px 12px}
+  .story-index .h{font-size:17px}
+  .story-index .l{display:none}
+  .story-zigzag{grid-template-columns:1fr;row-gap:32px}
+  .zz-also li{grid-template-columns:1fr;row-gap:4px}
+  .zz-credit{margin-top:-16px}
+  .story-zigzag > *{grid-column:1 !important;grid-row:auto !important}
   .g12 > *{grid-column:1 / -1 !important}
-  .masthead h1{font-size:clamp(64px,22vw,140px)}
+  .masthead h1{font-size:clamp(38px,11.5vw,60px)}
+  .eds-note{padding:14px 0;row-gap:6px}
+  .eds-note p{columns:1;font-size:15px}
   .lead-body{grid-template-columns:1fr}
   .lead-body > *{grid-column:1 / -1 !important}
-  .copy,.second .copy2,.brings{columns:1}
+  .copy,.brings{columns:1}
   .principles{grid-template-columns:1fr}
   .classifieds{position:static}
+  .rail{position:static}
   .compare{grid-template-columns:1fr 1fr}
   .sections .back{margin-left:0}
   .dateline{justify-content:flex-start}
@@ -193,7 +247,7 @@ a:hover{text-decoration-color:var(--gold)}
   <hr class="rule-heavy">
 
   <header class="g12 masthead">
-    <h1><a href="index.html" aria-label="The Journal, Gretel Álvarez Tang: back to the website">The Journal<span class="us" aria-hidden="true">_</span></a></h1>
+    <h1><a href="index.html" aria-label="A Designer's Journal, Gretel Álvarez Tang: back to the website">A Designer&rsquo;s Journal<span class="us" aria-hidden="true">_</span></a></h1>
     <p class="sub">The personal edition of <a href="index.html">Gretel Álvarez Tang</a>, Web &amp; UI designer.</p>
   </header>
 
@@ -202,10 +256,17 @@ a:hover{text-decoration-color:var(--gold)}
     <a href="index.html">Home</a>
     <a href="#about">About</a>
     <a href="#notes">Designer Notes</a>
-    <a href="#work">Work</a>
+    <a href="#stories">Stories</a>
     <a href="#contact">Contact</a>
     <a class="back" href="resume.html">Resume</a>
   </nav>
+  <hr class="rule">
+
+  <!-- Editor's note: why this page exists -->
+  <aside class="g12 eds-note" aria-labelledby="eds-h">
+    <h2 id="eds-h" class="kick">Editor&rsquo;s note · Why a journal?</h2>
+    <p>Case studies show the finished work. This is where I keep the rest: who I am, the notes behind my decisions, and the stories that didn&rsquo;t fit in a case study. I write it the same way I design: to understand things better.</p>
+  </aside>
   <hr class="rule">
 
   <main>
@@ -234,9 +295,9 @@ a:hover{text-decoration-color:var(--gold)}
           <p class="pull">Sometimes a good design is the one that makes people look twice.</p>
 
           <div class="principles" aria-label="Principles">
-            <article><span class="num">01</span><h3>Meaning</h3><p>I like adding details that have a reason behind them, even when they are subtle.</p></article>
-            <article><span class="num">02</span><h3>Clarity</h3><p>I care about structure because a design should feel interesting without becoming confusing.</p></article>
-            <article><span class="num">03</span><h3>Curiosity</h3><p>I enjoy trying new ideas, especially when they make a project feel more alive.</p></article>
+            <article><h3>Meaning</h3><p>I like adding details that have a reason behind them, even when they are subtle.</p></article>
+            <article><h3>Clarity</h3><p>I care about structure because a design should feel interesting without becoming confusing.</p></article>
+            <article><h3>Curiosity</h3><p>I enjoy trying new ideas, especially when they make a project feel more alive.</p></article>
           </div>
 
           <ul class="brings" aria-label="What I bring">
@@ -248,18 +309,31 @@ a:hover{text-decoration-color:var(--gold)}
         </div>
       </article>
 
+      <!-- RIGHT RAIL: index of this edition + classifieds -->
+      <div class="rail">
+      <nav class="toc" aria-labelledby="toc-h">
+        <h2 id="toc-h" class="kick">In this edition</h2>
+        <ol>
+          <li><a href="#about"><span class="n" aria-hidden="true"></span><span><b>About</b> Front page · A little about me</span></a></li>
+          <li><a href="#notes"><span class="n">02</span><span><b>Designer Notes</b> Every intention deserves its own design</span></a></li>
+          <li><a href="#stories"><span class="n">03</span><span><b>Stories</b> Behind the work, one project at a time</span></a></li>
+          <li><a href="#contact"><span class="n">04</span><span><b>Classifieds</b> Open to new challenges</span></a></li>
+        </ol>
+      </nav>
+
       <!-- CLASSIFIEDS: availability + contact -->
       <aside class="classifieds" id="contact" aria-labelledby="cl-h">
         <p class="kick">Classifieds</p>
         <h2 id="cl-h">Open to new challenges<span class="us" aria-hidden="true">_</span></h2>
         <p class="status kick">Louisville, KY</p>
         <p>Always open to new projects, collaborations and challenges. Web &amp; UI design, built in WordPress, Webflow or custom code. English and Spanish.</p>
-        <a class="btn" href="mailto:gretelalvareztang@gmail.com">Write to me →</a>
+        <a class="btn" href="index.html?section=contact">Write to me →</a>
         <div class="cl-links">
           <a class="tap" href="resume.html">Read the resume</a>
           <a class="tap" href="https://www.linkedin.com/in/grete88/" target="_blank" rel="me noopener">LinkedIn</a>
         </div>
       </aside>
+      </div>
     </div>
 
     <!-- DESIGNER NOTES: a process journal -->
@@ -303,32 +377,20 @@ a:hover{text-decoration-color:var(--gold)}
       </div>
     </section>
 
-    <!-- WORK: secondary story + back issues -->
-    <section class="g12 work" id="work" aria-labelledby="work-h">
+    <!-- STORIES: longer pieces behind the case studies -->
+    <section class="g12 stories" id="stories" aria-labelledby="stories-h">
       <div class="sec-head">
         <span class="num" aria-hidden="true">03</span>
-        <h2 id="work-h" class="kick">Work · Agency report and back issues</h2>
+        <h2 id="stories-h" class="kick">Stories · Behind the work</h2>
       </div>
       <hr class="rule" style="grid-column:1 / -1;margin-bottom:8px">
 
-      <article class="second" aria-labelledby="akg-h">
-        <p class="kick">Agency report · Andrew Kung Group · 2026</p>
-        <h3 id="akg-h"><a href="index.html#agency-work" style="text-decoration:none">Learning to design inside an agency team</a></h3>
-        <figure>
-          <a href="images/projects/pedestal/pd_0d.jpg" data-fancybox="journal-work" data-caption="Pedestal, the launch website for Andrew Kung Group's new agency."><img src="images/projects/pedestal/pd_0d.jpg" alt="Pages of the Pedestal website" loading="lazy"></a>
-          <figcaption>Pedestal, the launch website for Andrew Kung Group's new agency.</figcaption>
-        </figure>
-        <div class="copy2">
-          <p>I've had the opportunity to work with Andrew Kung Group, which allowed me to take part in several projects for real clients, each with its own brand, content and audience: Pedestal, Stoneware &amp; Co., TANA and Uncle Boojie's.</p>
-          <p>I work under the creative direction of Shelbe Overby. The team gives me room to propose ideas and considers my judgment, but what goes live is what they approve. That has taught me to present options, explain every decision and build within someone else's brand.</p>
-        </div>
-        <p><a class="tap" href="index.html#agency-work">See the agency work →</a></p>
-      </article>
-
-      <aside class="index" aria-labelledby="idx-h">
-        <h3 id="idx-h" class="kick">Back issues · Case studies</h3>
-        <ol id="back-issues"></ol>
-      </aside>
+      <div class="stories-intro">
+        <p>I've had the opportunity to work with Andrew Kung Group, which allowed me to take part in several projects for real clients, each with its own brand, content and audience: Pedestal, Stoneware &amp; Co., TANA and Uncle Boojie's.</p>
+        <p>I work under the direction of Andrew Kung and the creative direction of Shelbe Overby. The team gives me room to propose ideas and considers my judgment, but what goes live is what they approve. That has taught me to present options, explain every decision and build within someone else's brand.</p>
+      </div>
+      <nav class="story-index" aria-label="Stories in this edition"><ol id="story-index"></ol></nav>
+      <div id="stories-list" class="stories-list"><!-- Stories come from the "story" block of each project in data/projects.json --></div>
     </section>
   </main>
 
@@ -336,7 +398,7 @@ a:hover{text-decoration-color:var(--gold)}
   <footer class="foot kick">
     <span>© <span id="year">2026</span> Gretel Álvarez Tang</span>
     <nav aria-label="Elsewhere">
-      <a class="tap" href="mailto:gretelalvareztang@gmail.com">Email</a>
+      <a class="tap" href="index.html?section=contact">Contact</a>
       <a class="tap" href="https://www.linkedin.com/in/grete88/" target="_blank" rel="me noopener">LinkedIn</a>
       <a class="tap" href="resume.html">Resume</a>
       <a class="tap" href="index.html">Website</a>
@@ -352,25 +414,94 @@ a:hover{text-decoration-color:var(--gold)}
   const esc = (s = '') => String(s).replace(/[&<>"']/g, c =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  // Back issues: every published case study, agency work first, from data/projects.json
+  // One story in the zigzag layout: title box, then text and image rows that alternate sides
+  const renderStory = (p) => {
+    const st = p.story;
+    const hid = `${st.hash}-h`;
+    const rows = (st.sections || []).map((sec, i) => {
+      const row = i + 2;
+      const textSide = i % 2 === 0 ? 'zz-l' : 'zz-r';
+      const figSide = i % 2 === 0 ? 'zz-r' : 'zz-l';
+      const text = `<div class="zz-text ${textSide}" style="grid-row:${row}">
+          <h4 class="kick">${esc(sec.label)}</h4>
+          ${(sec.text || []).map(t => `<p>${esc(t)}</p>`).join('')}
+        </div>`;
+      const img = sec.image;
+      const fig = img ? `<figure class="zz-fig ${figSide}" style="grid-row:${row}"><a href="${esc(img.src)}" data-fancybox="journal-stories" data-caption="${esc(img.caption)}"><img src="${esc(img.src)}" alt="${esc(img.alt || '')}" loading="lazy"></a><figcaption>${esc(img.caption)}</figcaption></figure>` : '';
+      return text + fig;
+    }).join('');
+    const also = (st.also || []).length ? `
+        <aside class="zz-also" aria-label="Also on this project">
+          <h4 class="kick">Also on this project</h4>
+          <ul>${st.also.map(a => `<li><b>${esc(a.title)}</b><span>${esc(a.text)}</span></li>`).join('')}</ul>
+        </aside>` : '';
+    const credit = st.credit ? `<p class="zz-credit">${esc(st.credit)}</p>` : '';
+    const linkLabel = st.linkLabel || `See the ${p.title} case study →`;
+    return `
+      <article class="story story-zigzag" id="${esc(st.hash)}" aria-labelledby="${esc(hid)}" hidden>
+        <header class="zz-head">
+          <p class="kick"><span class="eb-date">${esc(st.date || '')}</span> · <span class="eb-name">${esc(p.title)}</span>${st.page ? ` · ${esc(st.page)}` : ''}</p>
+          <h3 id="${esc(hid)}">${esc(st.title)}</h3>
+          <p class="zz-blurb">${esc(st.blurb)}</p>
+        </header>
+        ${rows}
+        ${also}
+        ${credit}
+        <p class="zz-link"><a class="tap story-link" href="p_descript.html?id=${encodeURIComponent(p.id)}">${esc(linkLabel)}</a></p>
+      </article>`;
+  };
+
+  // Stories: every published project with a "story" block in data/projects.json,
+  // oldest first. One story is shown at a time; each has its own hash (#tana).
   fetch('data/projects.json')
     .then(r => r.json())
     .then(data => {
-      const live = (data.projects || []).filter(p => p.published !== false);
-      const agency = live.filter(p => p.group === 'agency')
-        .sort((a, b) => (a.agencyOrder ?? 99) - (b.agencyOrder ?? 99));
-      const others = live.filter(p => p.group !== 'agency');
-      document.getElementById('back-issues').innerHTML = [...agency, ...others].map((p, i) => `
-        <li><a href="p_descript.html?id=${encodeURIComponent(p.id)}">
-          <span class="n">${String(i + 1).padStart(2, '0')}</span>
-          <span><span class="t">${esc(p.title)}</span><span class="m">${esc([p.category, p.year].filter(Boolean).join(' · '))}</span></span>
-          <span class="p">p. ${i + 4}</span>
+      const stories = (data.projects || [])
+        .filter(p => p.published !== false && p.story && p.story.published !== false && (p.story.sections || []).length)
+        .sort((a, b) => String(a.story.when || '').localeCompare(String(b.story.when || '')));
+      if (!stories.length) return;
+
+      document.getElementById('story-index').innerHTML = stories.map(p => `
+        <li><a href="#${esc(p.story.hash)}" data-story="${esc(p.story.hash)}">
+          <span class="d"><span class="eb-date">${esc(p.story.date || '')}</span> · <span class="eb-name">${esc(p.title)}</span></span>
+          <span class="h">${esc(p.story.title)}</span>
+          <span class="l">${esc(p.story.line || '')}</span>
         </a></li>`).join('');
+      document.getElementById('stories-list').innerHTML = stories.map(renderStory).join('');
+
+      // Hash (or an old alias such as #tana-reserve) -> story hash
+      const lookup = {};
+      stories.forEach(p => {
+        lookup[p.story.hash] = p.story.hash;
+        (p.story.aliases || []).forEach(a => { lookup[a] = p.story.hash; });
+      });
+
+      const show = (hash) => {
+        stories.forEach(p => {
+          const on = p.story.hash === hash;
+          document.getElementById(p.story.hash).hidden = !on;
+          const link = document.querySelector(`.story-index a[data-story="${p.story.hash}"]`);
+          if (on) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+        });
+      };
+
+      // Shows the story named in the address bar; other hashes (#about, #notes...) are left alone
+      const route = (scroll) => {
+        const key = decodeURIComponent(location.hash.slice(1));
+        const hash = lookup[key];
+        if (hash) {
+          show(hash);
+          if (scroll) document.getElementById(hash).scrollIntoView();
+        } else if (!document.querySelector('.story-zigzag:not([hidden])')) {
+          show(stories[0].story.hash);
+        }
+      };
+
+      route(true);
+      // Clicks on the index and Back/Forward both change the hash
+      window.addEventListener('hashchange', () => route(true));
     })
-    .catch(() => {
-      document.getElementById('back-issues').innerHTML =
-        '<li><a href="projects.html"><span class="n">→</span><span class="t">All projects</span><span></span></a></li>';
-    });
+    .catch(() => {});
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.js"></script>

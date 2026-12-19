@@ -509,6 +509,15 @@ body.menu-open {
   color: var(--soft-color);
 }
 
+/* Email as plain text (not a link) so it can be selected and copied */
+.footer-email {
+  margin: 0;
+  color: var(--soft-color);
+  user-select: text;
+  -webkit-user-select: text;
+  overflow-wrap: anywhere;
+}
+
 /* The giant name: edge to edge, cut a little at the bottom */
 .footer-name {
   margin: clamp(1rem, 3cqw, 2.5rem) 0 -0.14em;
@@ -1763,6 +1772,27 @@ h2 .cursor {
   font-size: clamp(1.25rem, 2vw, 1.6rem);
   line-height: 1.45;
   color: var(--soft-color);
+}
+
+/* Optional link from a case study to its longer story in A Designer's Journal */
+.case-intro p.case-journal-link {
+  margin-top: 1.5rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+.case-journal-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--soft-color);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.case-journal-link a:hover,
+.case-journal-link a:focus-visible {
+  text-decoration-color: var(--primary-yellow);
 }
 
 /* Images that belong to Overview / Impact */

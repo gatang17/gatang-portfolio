@@ -187,12 +187,20 @@ function handleSectionRedirect() {
   const section = document.getElementById(sectionId);
   if (!section) return;
 
-  window.addEventListener('load', () => {
+  // initApp runs after the shared layout loads, so 'load' may already have fired:
+  // run now in that case. Scroll again a moment later, because content injected
+  // above (projects) can push the section down after the first scroll.
+  const go = (behavior) => section.scrollIntoView({ behavior, block: 'start' });
+  const run = () => {
+    setTimeout(() => go('smooth'), 200);
     setTimeout(() => {
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      go('auto');
       history.replaceState(null, '', 'index.html');
-    }, 200);
-  });
+    }, 1400);
+  };
+
+  if (document.readyState === 'complete') run();
+  else window.addEventListener('load', run, { once: true });
 }
 
 // Menu links: smooth scroll on the home page, redirect from other pages
@@ -421,7 +429,7 @@ function renderCaseStudies(data) {
       </div>
 
       <div>
-        <span class="cs-client">${escapeHtml([lead.role || lead.roles?.[0], lead.year].filter(Boolean).join(' · '))}</span>
+        <span class="cs-client">${escapeHtml([lead.cardRole || lead.role || lead.roles?.[0], lead.year].filter(Boolean).join(' · '))}</span>
         <h3>${escapeHtml(lead.title)}</h3>
         <p>${escapeHtml(lead.cardLine || truncateText(lead.tagline || lead.summary, 120))}</p>
 
@@ -464,7 +472,7 @@ function renderAgencyWork(data) {
     .map((p) => {
       const images = p.images || [];
       const img = images.find((src) => src.includes('_0d')) || images[0] || 'images/placeholder.png';
-      const meta = [p.role, p.year].filter(Boolean).join(' · ');
+      const meta = [p.cardRole || p.role, p.year].filter(Boolean).join(' · '); // cardRole: shorter label for cards
       const line = p.cardLine || truncateText(p.tagline || p.summary, 120);
 
       return `
@@ -577,7 +585,7 @@ function createProjectFacts(project) {
   const facts = [
     ['Client', project.client],
     ['Agency', project.agency],
-    ['Role', project.role],
+    [project.group === 'agency' ? 'My part' : 'Role', project.role],
     ['Scope', project.scope],
     ['Year', project.year]
   ].filter(([, value]) => value);
@@ -666,13 +674,14 @@ function createCaseGallery(images, caption, layout, captions = []) {
 }
 
 // ---------- Overview / Impact block ----------
-function createCaseIntro(title, section, extraClass = '') {
+function createCaseIntro(title, section, extraClass = '', journal = null) {
   if (!section?.text) return '';
 
   return `
     <section class="case-intro ${extraClass}" data-aos="fade-up">
       <h5>${escapeHtml(title)}</h5>
-      <p>${escapeHtml(section.text)}</p>
+      ${section.text.split(/\n\s*\n/).map((para) => `<p>${escapeHtml(para.trim())}</p>`).join('')}
+      ${journal?.href ? `<p class="case-journal-link"><a href="${escapeHtml(journal.href)}">${escapeHtml(journal.label || 'Read the full story in A Designer’s Journal →')}</a></p>` : ''}
     </section>
     ${section.images?.length ? `
       <div class="case-intro-media" data-aos="fade-up">
@@ -688,7 +697,7 @@ function createProjectStory(project) {
   return `
     <div class="case-story">
 
-      ${createCaseIntro('Overview', project.description)}
+      ${createCaseIntro('Overview', project.description, '', project.journal)}
 
       ${chapters.map((chapter, c) => `
         <section class="case-chapter">

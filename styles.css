@@ -2845,6 +2845,38 @@ header .nav-link {
   }
 }
 
+/* ---------- Home, desktop: sticky sidebar (TEST, backup in antes-menu-sticky) ----------
+   The sidebar stays on the left while the page scrolls; every section sits in the
+   right column. It stops at the footer, which stays full width. */
+@media (min-width: 875px) {
+  .home-shell {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .home-page #menu_dtk {
+    position: sticky;
+    top: 0;
+    flex: 0 0 var(--sidebar-width);
+    height: 100vh;
+    height: 100dvh;
+    background: var(--background-color);
+    /* A fine line and a soft shadow: the menu sits above the content */
+    border-right: 1px solid color-mix(in srgb, var(--soft-color) 12%, transparent);
+    box-shadow: 4px 0 18px color-mix(in srgb, var(--soft-color) 6%, transparent);
+  }
+
+  .home-main {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* The sidebar already holds the menu: no top header on the Home */
+  .home-page #header-container {
+    display: none;
+  }
+}
+
 /* ---------- Header visibility ---------- */
 /* Home, desktop: header hidden until the case studies section (see script.js) */
 @media (min-width: 875px) {

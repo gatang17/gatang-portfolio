@@ -71,6 +71,19 @@ a:hover{text-decoration-color:var(--gold)}
 .eds-note p{grid-column:4 / span 6;margin:0;font-size:16px;line-height:1.55;max-width:62ch}
 .masthead .sub{grid-column:10 / span 3;margin:0;font-family:var(--grot);font-size:20px;line-height:1.2;font-weight:600}
 
+.link-editorial {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+.link-editorial::after {
+  content: "→";
+  display: inline-block;
+  margin-left: 0.4em;
+  transform: rotate(-35deg);
+  text-decoration: none;
+}
+
 /* Section heads: number + label + rule */
 .sec-head{display:flex;align-items:baseline;gap:16px;padding:14px 0 28px}
 .sec-head .kick{font-size:13px}
@@ -306,7 +319,6 @@ a:hover{text-decoration-color:var(--gold)}
             <li>I pay attention to the relationship between color, emotion, hierarchy, and user experience.</li>
           </ul>
 
-          <p class="about-links kick"><a class="tap" href="resume.html">Resume →</a><a class="tap" href="index.html?section=contact">Contact →</a></p>
         </div>
       </article>
 
@@ -330,8 +342,8 @@ a:hover{text-decoration-color:var(--gold)}
         <p>Always open to new projects, collaborations and challenges. Web &amp; UI design, built in WordPress, Webflow or custom code. English and Spanish.</p>
         <a class="btn" href="index.html?section=contact">Write to me →</a>
         <div class="cl-links">
-          <a class="tap" href="resume.html">Read the resume</a>
-          <a class="tap" href="https://www.linkedin.com/in/grete88/" target="_blank" rel="me noopener">LinkedIn</a>
+          <a href="resume.html">Read the resume</a>
+          <a class="link-editorial" href="https://www.linkedin.com/in/grete88/" target="_blank" rel="me noopener">LinkedIn</a>
         </div>
       </aside>
       </div>
@@ -367,7 +379,7 @@ a:hover{text-decoration-color:var(--gold)}
           <div><span style="background:var(--gold)"></span><small>#cba018</small></div>
           <div><span style="background:var(--peach)"></span><small>#f8d6c8</small></div>
         </div>
-        <p><a href="d_notes.html">Read the full designer notes →</a></p>
+        <p><a href="d_notes.html">Read the full designer notes</a></p>
       </article>
 
       <div class="compare" aria-label="Version 1 and Version 2, side by side">
@@ -400,7 +412,7 @@ a:hover{text-decoration-color:var(--gold)}
     <span>© <span id="year">2026</span> Gretel Álvarez Tang</span>
     <nav aria-label="Elsewhere">
       <a class="tap" href="index.html?section=contact">Contact</a>
-      <a class="tap" href="https://www.linkedin.com/in/grete88/" target="_blank" rel="me noopener">LinkedIn</a>
+      <a class="tap"  href="https://www.linkedin.com/in/grete88/" target="_blank" rel="me noopener">LinkedIn</a>
       <a class="tap" href="resume.html">Resume</a>
       <a class="tap" href="index.html">Website</a>
     </nav>
@@ -437,7 +449,7 @@ a:hover{text-decoration-color:var(--gold)}
           <ul>${st.also.map(a => `<li><b>${esc(a.title)}</b><span>${esc(a.text)}</span></li>`).join('')}</ul>
         </aside>` : '';
     const credit = st.credit ? `<p class="zz-credit">${esc(st.credit)}</p>` : '';
-    const linkLabel = st.linkLabel || `See the ${p.title} case study →`;
+    const linkLabel = st.linkLabel || `See the ${p.title} case study`;
     return `
       <article class="story story-zigzag" id="${esc(st.hash)}" aria-labelledby="${esc(hid)}" hidden>
         <header class="zz-head">
@@ -448,7 +460,7 @@ a:hover{text-decoration-color:var(--gold)}
         ${rows}
         ${also}
         ${credit}
-        <p class="zz-link"><a class="tap story-link" href="p_descript.html?id=${encodeURIComponent(p.id)}">${esc(linkLabel)}</a></p>
+        <p class="zz-link"><a class="link-editorial story-link" href="p_descript.html?id=${encodeURIComponent(p.id)}">${esc(linkLabel)}</a></p>
       </article>`;
   };
 
